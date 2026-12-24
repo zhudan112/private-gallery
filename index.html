@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#f6f6f4">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>私人画廊</title>
+<meta name="apple-mobile-web-app-title" content="猪蛋画廊">
+<title>猪蛋画廊</title>
 <style>
-/* ============ 1. 基础 ============ */
 :root{
   --bg:#f6f6f4; --ink:#1d1d1d; --ink-2:#6b6b6b; --ink-3:#9d9d9d;
   --line:rgba(0,0,0,.08); --card:#fff; --radius:14px;
@@ -25,7 +25,6 @@ body{
 button{font-family:inherit}
 img{max-width:100%}
 
-/* ============ 2. 布局 ============ */
 .app{flex:1;display:flex;flex-direction:column;min-height:0}
 .views{position:relative;flex:1;min-height:0}
 .view{position:absolute;inset:0;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch}
@@ -36,7 +35,6 @@ img{max-width:100%}
 .page-head h1{margin:0;font-size:21px;font-weight:600;letter-spacing:.01em}
 .page-head p{margin:6px 0 0;font-size:12.5px;color:var(--ink-3)}
 
-/* ============ 3. 底部导航 ============ */
 .tabbar{
   display:flex;flex-shrink:0;
   background:rgba(255,255,255,.86);
@@ -53,7 +51,6 @@ img{max-width:100%}
 .tabbar__btn.is-active{color:var(--ink)}
 .tabbar__icon{font-size:19px;line-height:1}
 
-/* ============ 4. 展厅场景 ============ */
 .scene{
   flex:1;display:flex;flex-direction:column;min-height:0;
   position:relative;background:var(--wall,#faf9f7);
@@ -82,19 +79,19 @@ img{max-width:100%}
   background:linear-gradient(#e6e2da,#d3cec4);
 }
 
-/* 舞台 */
 .stage{
   position:relative;z-index:1;flex:1;min-height:0;width:100%;
   display:flex;align-items:center;justify-content:center;
   padding:22px 16px;gap:26px;
 }
+.stage--single{touch-action:pan-y}
 .stage--grid{
   display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));
   gap:26px 22px;align-items:start;align-content:start;
   overflow-y:auto;padding:26px 22px 40px;
 }
+.stage--grid .artwork{cursor:pointer}
 
-/* 单幅切换器 */
 .stage__nav{
   position:absolute;left:50%;bottom:14px;transform:translateX(-50%);
   z-index:2;display:flex;align-items:center;gap:10px;
@@ -109,7 +106,6 @@ img{max-width:100%}
 }
 .stage__nav button:disabled{opacity:.25;cursor:default}
 
-/* ============ 5. 作品 / 画框 ============ */
 .artwork{
   margin:0;--k:1;display:flex;flex-direction:column;align-items:center;gap:16px;
   animation:fadeUp .3s ease both;
@@ -124,7 +120,6 @@ img{max-width:100%}
 }
 .artwork--noshadow .artwork__frame{box-shadow:none}
 
-/* 四种画框材质 */
 .frame--walnut{
   background-color:#4a2f1d;
   background-image:
@@ -158,15 +153,12 @@ img{max-width:100%}
 }
 .artwork--noglass .artwork__glass{display:none}
 
-/* 单幅尺寸 */
 .stage--single .artwork__img{max-width:min(76vw,640px);max-height:46vh}
-/* 网格尺寸 */
 .stage--grid .artwork{width:100%}
 .stage--grid .artwork__frame{width:100%}
 .stage--grid .artwork__mat{width:100%}
 .stage--grid .artwork__img{width:100%;height:auto}
 
-/* 展签 */
 .label{text-align:center;max-width:min(78vw,560px)}
 .label__title{margin:0;font-size:16px;font-weight:600;letter-spacing:.02em}
 .label__meta{margin:4px 0 0;font-size:12.5px;color:var(--ink-2);letter-spacing:.02em}
@@ -176,7 +168,6 @@ img{max-width:100%}
   max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 }
 
-/* ============ 6. 作品库 ============ */
 .grid{
   display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));
   gap:14px;padding:6px 20px 30px;
@@ -194,15 +185,18 @@ img{max-width:100%}
 .card__body{padding:9px 11px 11px}
 .card__title{font-size:13px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .card__meta{font-size:11.5px;color:var(--ink-3);margin-top:2px}
-.card__del{
-  position:absolute;top:7px;right:7px;border:0;cursor:pointer;
-  background:rgba(0,0,0,.55);color:#fff;font-size:11px;
-  padding:4px 9px;border-radius:999px;opacity:0;transition:opacity .18s;
+.card__tools{
+  position:absolute;top:7px;right:7px;display:flex;gap:5px;
+  opacity:0;transition:opacity .18s;
 }
-.card:hover .card__del,.card:focus-within .card__del{opacity:1}
-@media (hover:none){.card__del{opacity:1}}
+.card:hover .card__tools,.card:focus-within .card__tools{opacity:1}
+@media (hover:none){.card__tools{opacity:1}}
+.card__btn{
+  border:0;cursor:pointer;background:rgba(0,0,0,.58);color:#fff;
+  font-size:11px;padding:4px 9px;border-radius:999px;
+}
+.card__btn--danger{background:rgba(170,40,34,.82)}
 
-/* ============ 7. 表单 / 面板 ============ */
 .pad{padding:0 20px 30px}
 .panel{
   background:var(--card);border:1px solid var(--line);
@@ -227,13 +221,14 @@ img{max-width:100%}
 .field input[type=text],
 .field input[type=date],
 .field input[type=password],
-.field textarea{
+.field textarea,
+.field select{
   width:100%;border:1px solid var(--line);border-radius:10px;
   padding:10px 12px;font-size:14px;font-family:inherit;color:var(--ink);
   background:#fbfbfa;outline:none;transition:border-color .16s,background .16s;
 }
 .field textarea{resize:vertical;min-height:74px;line-height:1.6}
-.field input:focus,.field textarea:focus{border-color:#1d1d1d;background:#fff}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:#1d1d1d;background:#fff}
 
 input[type=range]{
   -webkit-appearance:none;appearance:none;width:100%;height:26px;background:transparent;cursor:pointer;
@@ -287,7 +282,6 @@ input[type=range]::-moz-range-thumb{
 
 .hint{font-size:12.5px;color:var(--ink-3);line-height:1.65;margin:8px 0 0}
 
-/* ============ 8. 空状态 ============ */
 .empty{
   text-align:center;padding:52px 24px;color:var(--ink-3);
   display:flex;flex-direction:column;align-items:center;gap:10px;
@@ -298,7 +292,6 @@ input[type=range]::-moz-range-thumb{
 .empty p{margin:0;font-size:13px;max-width:260px;line-height:1.7}
 .empty .btn{margin-top:8px}
 
-/* ============ 9. 挂画页 ============ */
 .hang{padding:0 20px 30px;display:flex;flex-direction:column;gap:16px}
 .hang__upload{
   background:var(--card);border:1px dashed rgba(0,0,0,.16);
@@ -312,7 +305,6 @@ input[type=range]::-moz-range-thumb{
 .hang__preview .artwork{--k:.4}
 .hang__preview .artwork__img{max-width:min(52vw,300px);max-height:34vh}
 
-/* ============ 10. Toast ============ */
 .toast{
   position:fixed;left:50%;bottom:calc(74px + var(--safe-b));
   transform:translate(-50%,10px);
@@ -325,7 +317,6 @@ input[type=range]::-moz-range-thumb{
 .toast--error{background:rgba(186,44,44,.96)}
 .toast--success{background:rgba(32,116,73,.96)}
 
-/* ============ 11. 响应式 ============ */
 @media (max-width:600px){
   .stage--single .artwork{--k:.78}
   .stage--grid .artwork{--k:.32}
@@ -356,7 +347,7 @@ input[type=range]::-moz-range-thumb{
 <div class="app">
   <main class="views">
 
-    <!-- ========== 展厅 ========== -->
+    <!-- 展厅 -->
     <section class="view view--scene" id="view-scene">
       <div class="scene" id="scene">
         <div class="scene__wall">
@@ -367,7 +358,7 @@ input[type=range]::-moz-range-thumb{
       </div>
     </section>
 
-    <!-- ========== 作品库 ========== -->
+    <!-- 作品库 -->
     <section class="view" id="view-library">
       <header class="page-head">
         <h1>作品库</h1>
@@ -376,26 +367,26 @@ input[type=range]::-moz-range-thumb{
       <div class="grid" id="libraryGrid"></div>
     </section>
 
-    <!-- ========== 挂画 ========== -->
+    <!-- 挂画 -->
     <section class="view" id="view-hang">
       <header class="page-head">
         <h1>挂画</h1>
-        <p>上传照片，选择画框与卡纸，调整边框粗细。</p>
+        <p>上传照片，选择画框与卡纸，调整边框粗细，编辑展签。</p>
       </header>
       <div class="hang">
         <div class="hang__upload">
           <button class="btn btn--primary" data-action="pick">选择照片上传</button>
-          <p class="hint">长边自动压缩至 2000px 并生成缩略图；照片只保存在本机 IndexedDB，不会上传到任何服务器。</p>
+          <p class="hint">长边自动压缩至 2000px 并生成缩略图；照片只保存在本机 IndexedDB，不会上传到服务器。</p>
         </div>
         <div id="hangEditor"></div>
       </div>
     </section>
 
-    <!-- ========== 我的 ========== -->
+    <!-- 我的 -->
     <section class="view" id="view-me">
       <header class="page-head">
         <h1>我的</h1>
-        <p>展厅环境、灯光与本地数据。</p>
+        <p>猪蛋画廊的展厅环境、灯光与本地数据。</p>
       </header>
       <div class="pad">
         <div class="panel">
@@ -457,16 +448,11 @@ input[type=range]::-moz-range-thumb{
 
 <script>
 "use strict";
-/* =========================================================
- * 私人画廊 PWA — 起步版
- * 模块：DB / 图片处理 / 状态 / 渲染 / 交互 / 导出导入
- * ========================================================= */
 
-/* ---------- 0. 常量 ---------- */
 const DB_NAME = 'private-gallery';
 const DB_VER  = 1;
 const STORE   = 'works';
-const SETTINGS_KEY = 'gallery:settings';   // 仅存设置，不存原图
+const SETTINGS_KEY = 'gallery:settings';
 
 const FRAMES = [
   { key:'walnut', name:'胡桃木',   bw:18 },
@@ -498,7 +484,6 @@ const LIGHTS = {
   cool:    { name:'冷光', rgb:'196,222,255', overlay:'rgba(120,170,255,.14)' }
 };
 
-/* ---------- 1. 工具 ---------- */
 const $  = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 
@@ -544,20 +529,19 @@ function downloadBlob(blob, filename) {
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
 
-/* ---------- 2. 状态 ---------- */
 const Store = {
-  works: [],          // 内存中的作品（含 blob url）
-  currentId: null,    // 展厅当前作品
+  works: [],
+  currentId: null,
   view: 'scene',
   settings: {
     wall: 'snow',
     light: 'warm',
     spot: 0.7,
-    mode: 'single'    // single | grid
+    mode: 'single'
   }
 };
 
-let editing = null;   // 挂画页草稿 { id, title, date, gear, note, frame }
+let editing = null;
 
 function defaultFrame() {
   return { type:'walnut', borderWidth:18, matWidth:48,
@@ -568,7 +552,6 @@ function currentWork() {
   return Store.works.find(w => w.id === Store.currentId) || Store.works[0] || null;
 }
 
-/* ---------- 3. IndexedDB ---------- */
 const DB = {
   db: null,
   open() {
@@ -625,7 +608,6 @@ const DB = {
   }
 };
 
-/* ---------- 4. 图片压缩 ---------- */
 async function renderToCanvas(src, maxEdge, quality) {
   const w0 = src.width  || src.naturalWidth;
   const h0 = src.height || src.naturalHeight;
@@ -676,7 +658,6 @@ async function processImage(file) {
   }
 }
 
-/* ---------- 5. 加载 / 持久化 ---------- */
 function loadSettings() {
   try {
     const raw = localStorage.getItem(SETTINGS_KEY);
@@ -685,7 +666,7 @@ function loadSettings() {
       if (obj && typeof obj === 'object') Object.assign(Store.settings, obj);
     }
   } catch (e) {
-    console.warn('[画廊] 设置读取失败', e);
+    console.warn('[猪蛋画廊] 设置读取失败', e);
   }
 }
 function saveSettings() {
@@ -697,7 +678,6 @@ function saveSettings() {
 }
 
 async function loadWorks() {
-  // 释放旧的 objectURL
   Store.works.forEach(w => {
     try {
       if (w._imageUrl) URL.revokeObjectURL(w._imageUrl);
@@ -730,7 +710,6 @@ async function loadWorks() {
   if (broken) toast(`有 ${broken} 条作品数据不完整，已跳过`, 'error', 5000);
 }
 
-/* ---------- 6. 上传 ---------- */
 async function handleFiles(fileList) {
   const files = Array.from(fileList).filter(f => f.type.startsWith('image/'));
   if (!files.length) { toast('请选择图片文件', 'error'); return; }
@@ -758,7 +737,7 @@ async function handleFiles(fileList) {
       await DB.put(work);
       ok++;
     } catch (e) {
-      console.error('[画廊] 上传失败', files[i].name, e);
+      console.error('[猪蛋画廊] 上传失败', files[i].name, e);
       fail++;
       toast(`「${files[i].name}」失败：${describeError(e)}`, 'error', 4600);
     }
@@ -776,16 +755,16 @@ async function handleFiles(fileList) {
   }
 }
 
-/* ---------- 7. 渲染：展厅 ---------- */
 function frameClass(type) {
   return 'frame--' + (FRAME_MAP[type] ? type : 'walnut');
 }
 
-function artworkHTML(w, withLabel) {
+function artworkHTML(w, withLabel, opts = {}) {
   const f = w.frame || defaultFrame();
   const cls = ['artwork'];
   if (!f.glass)  cls.push('artwork--noglass');
   if (!f.shadow) cls.push('artwork--noshadow');
+  const openAttr = opts.clickable ? ` data-open="${esc(w.id)}"` : '';
 
   const caption = withLabel
     ? `<figcaption class="label">
@@ -795,7 +774,7 @@ function artworkHTML(w, withLabel) {
        </figcaption>`
     : `<figcaption class="artwork__mini">${esc(w.title || '未命名')}</figcaption>`;
 
-  return `<figure class="${cls.join(' ')}" data-id="${esc(w.id)}"
+  return `<figure class="${cls.join(' ')}" data-id="${esc(w.id)}"${openAttr}
     style="--bw:${f.borderWidth};--mw:${f.matWidth};--mat:${esc(f.matColor)}">
     <div class="artwork__frame ${frameClass(f.type)}">
       <div class="artwork__mat">
@@ -817,7 +796,7 @@ function renderScene() {
     stage.className = 'stage';
     stage.innerHTML = `<div class="empty">
       <div class="empty__icon">🖼</div>
-      <h2>展厅还空着</h2>
+      <h2>猪蛋画廊的展厅还空着</h2>
       <p>上传一张你满意的照片，选好画框，挂到墙上。</p>
       <button class="btn btn--primary" data-action="go-hang">去挂画</button>
     </div>`;
@@ -844,7 +823,7 @@ function renderScene() {
     stage.innerHTML = artworkHTML(w, true) + nav;
   } else {
     stage.className = 'stage stage--grid';
-    stage.innerHTML = works.map(w => artworkHTML(w, false)).join('');
+    stage.innerHTML = works.map(w => artworkHTML(w, false, { clickable: true })).join('');
   }
 }
 
@@ -857,14 +836,13 @@ function step(dir) {
   renderScene();
 }
 
-/* ---------- 8. 渲染：作品库 ---------- */
 function renderLibrary() {
   const grid  = $('#libraryGrid');
   const count = $('#libraryCount');
   if (!grid) return;
 
   count.textContent = Store.works.length
-    ? `共 ${Store.works.length} 幅作品 · 点击可挂到展厅`
+    ? `共 ${Store.works.length} 幅作品 · 点击卡片挂到展厅，点「编辑」修改装裱`
     : '还没有作品';
 
   if (!Store.works.length) {
@@ -884,12 +862,14 @@ function renderLibrary() {
         <div class="card__title">${esc(w.title || '未命名')}</div>
         <div class="card__meta">${esc(w.date || (w.width ? `${w.width}×${w.height}` : ''))}</div>
       </div>
-      <button class="card__del" data-action="delete" data-id="${esc(w.id)}">删除</button>
+      <div class="card__tools">
+        <button class="card__btn" data-action="edit" data-id="${esc(w.id)}">编辑</button>
+        <button class="card__btn card__btn--danger" data-action="delete" data-id="${esc(w.id)}">删除</button>
+      </div>
     </div>
   `).join('');
 }
 
-/* ---------- 9. 渲染：挂画页 ---------- */
 function resetEditing() {
   const w = currentWork();
   if (!w) { editing = null; return; }
@@ -920,11 +900,26 @@ function renderHangEditor() {
   resetEditing();
   if (!editing) { box.innerHTML = ''; return; }
   const w = currentWork();
+  if (!w) { editing = null; box.innerHTML = ''; return; }
   const f = editing.frame;
 
+  const selectHTML = Store.works.length > 1
+    ? `<div class="panel">
+         <h2>正在编辑的作品</h2>
+         <label class="field" style="margin-bottom:0">
+           <span>切换作品</span>
+           <select id="hangWorkSelect">
+             ${Store.works.map(x => `<option value="${esc(x.id)}" ${x.id === editing.id ? 'selected' : ''}>${esc(x.title || '未命名')}</option>`).join('')}
+           </select>
+         </label>
+       </div>`
+    : '';
+
   box.innerHTML = `
+    ${selectHTML}
+
     <div class="hang__preview" id="hangPreview">
-      ${artworkHTML(Object.assign({}, w, { frame: f }), false)}
+      ${artworkHTML(Object.assign({}, w, { frame: f, title: editing.title }), false)}
     </div>
 
     <div class="panel" style="margin-top:16px">
@@ -1007,6 +1002,8 @@ function syncHangPreview() {
   el.classList.toggle('artwork--noshadow', !f.shadow);
   const frameEl = el.querySelector('.artwork__frame');
   if (frameEl) frameEl.className = 'artwork__frame ' + frameClass(f.type);
+  const mini = el.querySelector('.artwork__mini');
+  if (mini) mini.textContent = editing.title.trim() || '未命名';
 }
 
 function syncHangForm() {
@@ -1044,10 +1041,17 @@ async function saveHang() {
   Store.currentId = work.id;
   renderAll();
   switchView('scene');
-  toast('已挂到墙上', 'success');
+  toast('已挂到猪蛋画廊的墙上', 'success');
 }
 
-/* ---------- 10. 渲染：我的 ---------- */
+function openHangFor(id) {
+  if (!id) return;
+  Store.currentId = id;
+  editing = null;
+  switchView('hang');
+  renderHangEditor();
+}
+
 function renderMe() {
   const s = Store.settings;
 
@@ -1091,10 +1095,9 @@ async function updateStorageInfo() {
       extra = ` · 已用 ${fmtBytes(usage)} / 可用 ${fmtBytes(quota)}`;
     }
   } catch (_) {}
-  el.textContent = `共 ${Store.works.length} 幅作品${extra}`;
+  el.textContent = `猪蛋画廊共 ${Store.works.length} 幅作品${extra}`;
 }
 
-/* ---------- 11. 场景环境 ---------- */
 function applySceneSettings() {
   const s = Store.settings;
   const wall  = WALLS.find(w => w.key === s.wall)   || WALLS[0];
@@ -1111,7 +1114,6 @@ function applySceneSettings() {
   scene.style.setProperty('--sa2', (0.28 * p).toFixed(3));
 }
 
-/* ---------- 12. 总渲染 ---------- */
 function renderAll() {
   applySceneSettings();
   renderScene();
@@ -1121,7 +1123,6 @@ function renderAll() {
   updateStorageInfo();
 }
 
-/* ---------- 13. 视图切换 ---------- */
 function switchView(name) {
   Store.view = name;
   $$('.view').forEach(v => v.classList.toggle('is-active', v.id === 'view-' + name));
@@ -1133,7 +1134,6 @@ function switchView(name) {
   if (name === 'me')      { renderMe(); updateStorageInfo(); }
 }
 
-/* ---------- 14. 删除 / 清空 ---------- */
 async function deleteWork(id) {
   const w = Store.works.find(x => x.id === id);
   if (!w) return;
@@ -1153,7 +1153,7 @@ async function deleteWork(id) {
 
 async function clearAll() {
   if (!Store.works.length) { toast('没有作品'); return; }
-  if (!confirm(`确定清空全部 ${Store.works.length} 幅作品？此操作不可恢复。`)) return;
+  if (!confirm(`确定清空猪蛋画廊全部 ${Store.works.length} 幅作品？此操作不可恢复。`)) return;
 
   try {
     await DB.clear();
@@ -1167,7 +1167,6 @@ async function clearAll() {
   }
 }
 
-/* ---------- 15. 导出展厅效果图 ---------- */
 function loadImage(src) {
   return new Promise((resolve, reject) => {
     const img = new Image();
@@ -1190,14 +1189,12 @@ function drawSceneCanvas(work, img) {
   const lightCfg  = LIGHTS[Store.settings.light] || LIGHTS.warm;
   const p = Number(Store.settings.spot) || 0;
 
-  /* 墙面 */
   const wallGrad = ctx.createLinearGradient(0, 0, 0, floorY);
   wallGrad.addColorStop(0, wallColor);
   wallGrad.addColorStop(1, '#efece6');
   ctx.fillStyle = wallGrad;
   ctx.fillRect(0, 0, W, floorY);
 
-  /* 射灯光晕 */
   [0.28, 0.5, 0.72].forEach(fx => {
     const g = ctx.createRadialGradient(W * fx, -80, 20, W * fx, -80, 520);
     g.addColorStop(0, `rgba(${lightCfg.rgb},${(0.46 * p).toFixed(3)})`);
@@ -1206,20 +1203,17 @@ function drawSceneCanvas(work, img) {
     ctx.fillRect(0, 0, W, floorY);
   });
 
-  /* 踢脚线 */
   ctx.fillStyle = '#f2f0ec';
   ctx.fillRect(0, floorY - 18, W, 18);
   ctx.fillStyle = 'rgba(0,0,0,.06)';
   ctx.fillRect(0, floorY, W, 3);
 
-  /* 地面 */
   const floorGrad = ctx.createLinearGradient(0, floorY, 0, H);
   floorGrad.addColorStop(0, '#e9e5dd');
   floorGrad.addColorStop(1, '#d2cdc3');
   ctx.fillStyle = floorGrad;
   ctx.fillRect(0, floorY + 3, W, H - floorY);
 
-  /* 作品尺寸 */
   const iw = img.naturalWidth  || img.width;
   const ih = img.naturalHeight || img.height;
   const maxW = W * 0.44;
@@ -1234,7 +1228,6 @@ function drawSceneCanvas(work, img) {
   const fx = Math.round((W - fw) / 2);
   const fy = Math.max(28, Math.round((floorY - fh) / 2 - 34));
 
-  /* 投影 */
   if (f.shadow) {
     ctx.save();
     ctx.shadowColor   = 'rgba(0,0,0,.34)';
@@ -1245,7 +1238,6 @@ function drawSceneCanvas(work, img) {
     ctx.restore();
   }
 
-  /* 画框 */
   const fill = FRAME_FILL[f.type] || FRAME_FILL.walnut;
   const frameGrad = ctx.createLinearGradient(fx, fy, fx + fw, fy + fh);
   frameGrad.addColorStop(0, fill[0]);
@@ -1253,18 +1245,15 @@ function drawSceneCanvas(work, img) {
   ctx.fillStyle = frameGrad;
   ctx.fillRect(fx, fy, fw, fh);
 
-  /* 卡纸 */
   if (mw > 0) {
     ctx.fillStyle = f.matColor || '#f4f1ea';
     ctx.fillRect(fx + bw, fy + bw, fw - 2 * bw, fh - 2 * bw);
   }
 
-  /* 图片 */
   const ix = fx + bw + mw;
   const iy = fy + bw + mw;
   ctx.drawImage(img, ix, iy, dw, dh);
 
-  /* 玻璃反光 */
   if (f.glass) {
     const g = ctx.createLinearGradient(ix, iy, ix + dw, iy + dh);
     g.addColorStop(0.00, 'rgba(255,255,255,0)');
@@ -1276,7 +1265,6 @@ function drawSceneCanvas(work, img) {
     ctx.fillRect(ix, iy, dw, dh);
   }
 
-  /* 展签 */
   const textTop = Math.min(fy + fh + 52, floorY - 20);
   ctx.textAlign = 'center';
   ctx.fillStyle = '#232323';
@@ -1303,15 +1291,14 @@ async function exportScene() {
     const img  = await loadImage(work._imageUrl);
     const blob = await drawSceneCanvas(work, img);
     const safeName = (work.title || 'scene').replace(/[\\/:*?"<>|]/g, '_');
-    downloadBlob(blob, `gallery-${safeName}.jpg`);
+    downloadBlob(blob, `zhudan-gallery-${safeName}.jpg`);
     toast('效果图已导出', 'success');
   } catch (e) {
-    console.error('[画廊] 导出失败', e);
+    console.error('[猪蛋画廊] 导出失败', e);
     toast('导出失败：' + describeError(e), 'error', 4600);
   }
 }
 
-/* ---------- 16. JSON 备份 / 恢复 ---------- */
 function blobToDataURL(blob) {
   return new Promise((resolve, reject) => {
     const fr = new FileReader();
@@ -1357,7 +1344,7 @@ async function exportBackup() {
       });
     }
     const payload = {
-      app: 'private-gallery',
+      app: 'zhudan-gallery',
       version: 1,
       exportedAt: new Date().toISOString(),
       works: out
@@ -1365,10 +1352,10 @@ async function exportBackup() {
     const json = JSON.stringify(payload);
     const blob = new Blob([json], { type: 'application/json' });
     const stamp = new Date().toISOString().slice(0, 10);
-    downloadBlob(blob, `gallery-backup-${stamp}.json`);
+    downloadBlob(blob, `zhudan-gallery-backup-${stamp}.json`);
     toast(`已导出 ${out.length} 幅作品`, 'success', 3200);
   } catch (e) {
-    console.error('[画廊] 备份失败', e);
+    console.error('[猪蛋画廊] 备份失败', e);
     toast('导出备份失败：' + describeError(e), 'error', 4600);
   }
 }
@@ -1418,7 +1405,7 @@ async function importBackup(file) {
       await DB.put(work);
       ok++;
     } catch (e) {
-      console.warn('[画廊] 导入条目失败', e);
+      console.warn('[猪蛋画廊] 导入条目失败', e);
       skip++;
     }
   }
@@ -1430,7 +1417,6 @@ async function importBackup(file) {
         ok ? 'success' : 'error', 4200);
 }
 
-/* ---------- 17. 事件 ---------- */
 function handleAction(action, el) {
   switch (action) {
     case 'go-hang':      switchView('hang'); break;
@@ -1439,6 +1425,7 @@ function handleAction(action, el) {
     case 'next':         step(1); break;
     case 'save-hang':    saveHang(); break;
     case 'delete':       deleteWork(el.dataset.id); break;
+    case 'edit':         openHangFor(el.dataset.id); break;
     case 'export-scene': exportScene(); break;
     case 'export-json':  exportBackup(); break;
     case 'import-json':  $('#importInput').click(); break;
@@ -1447,7 +1434,6 @@ function handleAction(action, el) {
 }
 
 function bindEvents() {
-  /* 全局点击委托 */
   document.addEventListener('click', e => {
     const tab = e.target.closest('.tabbar__btn');
     if (tab) { switchView(tab.dataset.view); return; }
@@ -1495,26 +1481,23 @@ function bindEvents() {
     }
   });
 
-  /* 上传 */
   $('#fileInput').addEventListener('change', e => {
     const files = e.target.files;
     if (files && files.length) handleFiles(files);
     e.target.value = '';
   });
 
-  /* 导入 */
   $('#importInput').addEventListener('change', e => {
     const f = e.target.files && e.target.files[0];
     if (f) importBackup(f);
     e.target.value = '';
   });
 
-  /* 挂画表单输入 */
   $('#hangEditor').addEventListener('input', e => {
     if (!editing) return;
     const t = e.target;
     switch (t.id) {
-      case 'f-title': editing.title = t.value; break;
+      case 'f-title': editing.title = t.value; syncHangPreview(); break;
       case 'f-date':  editing.date  = t.value; break;
       case 'f-gear':  editing.gear  = t.value; break;
       case 'f-note':  editing.note  = t.value; break;
@@ -1539,7 +1522,14 @@ function bindEvents() {
     }
   });
 
-  /* 射灯强度 */
+  $('#hangEditor').addEventListener('change', e => {
+    if (e.target.id === 'hangWorkSelect') {
+      Store.currentId = e.target.value;
+      editing = null;
+      renderHangEditor();
+    }
+  });
+
   $('#spotRange').addEventListener('input', e => {
     Store.settings.spot = Number(e.target.value) / 100;
     $('#spotVal').textContent = e.target.value;
@@ -1547,7 +1537,6 @@ function bindEvents() {
   });
   $('#spotRange').addEventListener('change', saveSettings);
 
-  /* 展厅左右滑动 */
   const stage = $('#stage');
   let touchStart = null;
 
@@ -1570,20 +1559,17 @@ function bindEvents() {
 
   stage.addEventListener('pointercancel', () => { touchStart = null; });
 
-  /* 键盘 */
   document.addEventListener('keydown', e => {
     if (Store.view !== 'scene' || Store.settings.mode !== 'single') return;
     if (e.key === 'ArrowLeft')  { e.preventDefault(); step(-1); }
     if (e.key === 'ArrowRight') { e.preventDefault(); step(1);  }
   });
 
-  /* 数据变更时刷新统计 */
   window.addEventListener('focus', () => {
     if (Store.view === 'me') updateStorageInfo();
   });
 }
 
-/* ---------- 18. PWA ---------- */
 function makeIcon(size) {
   const c = document.createElement('canvas');
   c.width = c.height = size;
@@ -1611,12 +1597,13 @@ function makeIcon(size) {
 
 function setupManifest() {
   try {
+    const base = location.origin + location.pathname.replace(/[^/]*$/, '');
     const manifest = {
-      name: '私人画廊',
-      short_name: '画廊',
+      name: '猪蛋画廊',
+      short_name: '猪蛋画廊',
       description: '本地私人照片画廊，照片只保存在本机',
-      start_url: location.origin + location.pathname,
-      scope: location.origin + location.pathname.replace(/[^/]*$/, ''),
+      start_url: base,
+      scope: base,
       display: 'standalone',
       orientation: 'any',
       background_color: '#f6f6f4',
@@ -1632,20 +1619,21 @@ function setupManifest() {
     link.href = URL.createObjectURL(blob);
     document.head.appendChild(link);
   } catch (e) {
-    console.warn('[画廊] manifest 生成失败', e);
+    console.warn('[猪蛋画廊] manifest 生成失败', e);
   }
 }
 
 function registerSW() {
   if (!('serviceWorker' in navigator)) return;
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {
-      console.info('[画廊] 未检测到 sw.js，离线缓存未启用（可选）');
+    navigator.serviceWorker.register('./sw.js').then(reg => {
+      reg.update().catch(() => {});
+    }).catch(() => {
+      console.info('[猪蛋画廊] 未检测到 sw.js，离线缓存未启用（可选）');
     });
   });
 }
 
-/* ---------- 19. 启动 ---------- */
 async function boot() {
   loadSettings();
   setupManifest();
@@ -1654,10 +1642,10 @@ async function boot() {
   try {
     await DB.open();
   } catch (e) {
-    console.error('[画廊] 数据库打开失败', e);
+    console.error('[猪蛋画廊] 数据库打开失败', e);
     toast('无法打开本地数据库：' + describeError(e), 'error', 8000);
     document.body.innerHTML = `<div style="padding:40px;text-align:center;font-family:system-ui">
-      <h2>无法启动画廊</h2>
+      <h2>猪蛋画廊无法启动</h2>
       <p style="color:#777">${esc(describeError(e))}</p>
       <p style="color:#999;font-size:13px">请确认浏览器允许本地存储，且未使用隐私模式。</p>
     </div>`;
@@ -1669,7 +1657,6 @@ async function boot() {
   switchView('scene');
   renderAll();
 
-  /* 申请持久化存储，降低被浏览器清理的概率 */
   if (navigator.storage && navigator.storage.persist) {
     navigator.storage.persist().catch(() => {});
   }
