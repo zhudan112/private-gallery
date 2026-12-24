@@ -77,13 +77,13 @@ img{max-width:100%}
 .scene__toolbar{
   position:absolute;top:10px;right:10px;z-index:4;
   display:flex;gap:4px;padding:3px;
-  background:rgba(255,255,255,.75);
+  background:rgba(255,255,255,.78);
   -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
   border:1px solid var(--line);border-radius:999px;
 }
 .scene__toolbar button{
   border:0;background:none;border-radius:999px;
-  padding:5px 11px;font-size:12px;color:var(--ink-2);cursor:pointer;
+  padding:5px 10px;font-size:12px;color:var(--ink-2);cursor:pointer;white-space:nowrap;
 }
 .scene__toolbar button.is-on{background:#1d1d1d;color:#fff}
 .scene__skirting{
@@ -127,6 +127,11 @@ img{max-width:100%}
   --k:.62;margin:0;display:flex;flex-direction:column;align-items:center;
   gap:10px;max-width:100%;
 }
+@keyframes slideInLeft{from{opacity:.35;transform:translateX(-16px)}to{opacity:1;transform:none}}
+@keyframes slideInRight{from{opacity:.35;transform:translateX(16px)}to{opacity:1;transform:none}}
+.artwork.slide-left{animation:slideInLeft .22s ease both}
+.artwork.slide-right{animation:slideInRight .22s ease both}
+
 .artwork__frame{
   max-width:100%;
   padding:calc(var(--bw,18) * var(--k) * 1px);
@@ -182,6 +187,18 @@ img{max-width:100%}
 }
 
 /* 作品库 */
+.lib-controls{
+  display:flex;gap:8px;padding:0 14px 10px;flex-wrap:wrap;
+}
+.lib-controls input[type=search],
+.lib-controls select{
+  border:1px solid var(--line);border-radius:10px;
+  background:#fff;color:var(--ink);font-family:inherit;font-size:16px;
+  padding:9px 11px;outline:none;
+}
+.lib-controls input[type=search]{flex:1;min-width:150px}
+.lib-controls select{font-size:14px}
+
 .grid{
   display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));
   gap:12px;padding:4px 14px 80px;width:100%;
@@ -197,9 +214,7 @@ img{max-width:100%}
 .card__body{padding:8px 10px 10px}
 .card__title{font-size:13px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .card__meta{font-size:11px;color:var(--ink-3);margin-top:2px}
-.card__tools{
-  position:absolute;top:6px;right:6px;display:flex;gap:5px;
-}
+.card__tools{position:absolute;top:6px;right:6px;display:flex;gap:5px}
 .card__btn{
   border:0;cursor:pointer;background:rgba(0,0,0,.62);color:#fff;
   font-size:11px;padding:4px 8px;border-radius:999px;
@@ -213,9 +228,7 @@ img{max-width:100%}
   border-radius:var(--radius);padding:20px 16px;text-align:center;
 }
 .hang__upload .btn{width:100%}
-.hang__list-title{
-  margin:4px 2px 0;font-size:13px;font-weight:600;color:var(--ink-2);
-}
+.hang__list-title{margin:4px 2px 0;font-size:13px;font-weight:600;color:var(--ink-2)}
 .work-list{display:flex;flex-direction:column;gap:8px}
 .work-row{
   display:flex;align-items:center;gap:11px;
@@ -228,11 +241,8 @@ img{max-width:100%}
 }
 .work-row__thumb img{width:100%;height:100%;object-fit:cover}
 .work-row__info{flex:1;min-width:0}
-.work-row__title{
-  font-size:14px;font-weight:500;
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-}
-.work-row__meta{font-size:11.5px;color:var(--ink-3);margin-top:2px}
+.work-row__title{font-size:14px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.work-row__meta{font-size:11.5px;color:var(--ink-3);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .work-row__btn{
   flex-shrink:0;font-size:12px;padding:6px 11px;border-radius:999px;
   background:#1d1d1d;color:#fff;
@@ -242,7 +252,7 @@ img{max-width:100%}
   position:sticky;top:0;z-index:5;
   display:flex;align-items:center;gap:10px;
   padding:10px 14px;
-  background:rgba(246,246,244,.92);
+  background:rgba(246,246,244,.94);
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
   border-bottom:1px solid var(--line);
 }
@@ -325,7 +335,7 @@ input[type=range]::-webkit-slider-thumb{
 .swatch--brass{background:linear-gradient(135deg,#e2c07a,#a4813c)}
 
 .switch{
-  display:flex;align-items:center;justify-content:space-between;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
   padding:10px 0;border-top:1px solid var(--line);cursor:pointer;font-size:14px;
 }
 .switch:first-of-type{border-top:0}
@@ -339,6 +349,10 @@ input[type=range]::-webkit-slider-thumb{
 .switch input:checked::after{transform:translateX(18px)}
 
 .hint{font-size:12.5px;color:var(--ink-3);line-height:1.6;margin:6px 0 0}
+.badge{
+  display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;
+  background:rgba(0,0,0,.06);color:var(--ink-2);
+}
 
 .empty{
   width:100%;text-align:center;padding:38px 18px;
@@ -369,6 +383,7 @@ input[type=range]::-webkit-slider-thumb{
   .page-head{padding:22px 24px 10px}
   .hang{max-width:760px;margin:0 auto;width:100%}
   .subhead{padding-left:24px;padding-right:24px}
+  .lib-controls{padding-left:24px;padding-right:24px}
 }
 @media (min-width:1000px){ .artwork{--k:1.05} }
 @media (orientation:landscape) and (max-height:560px){
@@ -402,6 +417,15 @@ input[type=range]::-webkit-slider-thumb{
         <h1>作品库</h1>
         <p id="libraryCount">—</p>
       </header>
+      <div class="lib-controls">
+        <input type="search" id="libSearch" placeholder="搜索标题、日期、器材、配文…">
+        <select id="libSort">
+          <option value="newest">最新添加</option>
+          <option value="oldest">最早添加</option>
+          <option value="title">按标题</option>
+          <option value="date">按拍摄日期</option>
+        </select>
+      </div>
       <div class="grid" id="libraryGrid"></div>
     </section>
 
@@ -416,7 +440,7 @@ input[type=range]::-webkit-slider-thumb{
         <div class="hang">
           <div class="hang__upload">
             <button class="btn btn--primary" data-action="pick">上传新照片</button>
-            <p class="hint">可一次选多张；长边自动压缩至 2000px 并生成缩略图，照片只保存在本机 IndexedDB。</p>
+            <p class="hint">可一次选多张；自动压缩至 2000px、生成缩略图，并尝试读取 JPEG 的拍摄日期与器材信息。照片只保存在本机 IndexedDB。</p>
           </div>
           <div id="hangExisting"></div>
         </div>
@@ -457,12 +481,25 @@ input[type=range]::-webkit-slider-thumb{
         <div class="panel">
           <h2>展厅排布</h2>
           <div class="chips" id="modeChips"></div>
+          <label class="switch" style="margin-top:12px">
+            <span>单幅自动播放（约 5 秒切换）</span>
+            <input type="checkbox" id="autoPlayToggle">
+          </label>
         </div>
         <div class="panel">
           <h2>导出</h2>
           <button class="btn btn--block" data-action="export-scene">导出展厅效果图（JPG）</button>
           <button class="btn btn--block" data-action="export-json">导出 JSON 备份</button>
-          <button class="btn btn--block" data-action="import-json">导入 JSON 备份</button>
+          <button class="btn btn--block" data-action="import-json">导入 JSON 备份（合并）</button>
+          <button class="btn btn--block" data-action="import-json-replace">导入 JSON 备份（覆盖）</button>
+          <p class="hint">效果图会按当前展厅排布导出：单幅模式导出当前作品，多幅模式导出前 9 幅作品。</p>
+        </div>
+        <div class="panel">
+          <h2>应用与离线</h2>
+          <p class="hint" id="netStatus">正在检测网络状态…</p>
+          <button class="btn btn--block" style="margin-top:12px" data-action="install-pwa">安装到桌面</button>
+          <button class="btn btn--block" data-action="check-update">检查应用更新</button>
+          <p class="hint">若浏览器未弹出安装提示，可通过浏览器菜单中的“添加到主屏幕”手动添加。</p>
         </div>
         <div class="panel">
           <h2>本地数据</h2>
@@ -517,6 +554,12 @@ const MAT_COLORS = [
   { c:'#f4f1ea', n:'象牙' }, { c:'#ffffff', n:'纯白' },
   { c:'#e8e6e1', n:'浅灰' }, { c:'#ddd6c8', n:'燕麦' }
 ];
+const PRESETS = [
+  { key:'walnut-classic', name:'经典胡桃木', frame:{ type:'walnut', borderWidth:18, matWidth:56, matColor:'#f4f1ea', glass:true, shadow:true } },
+  { key:'black-minimal',  name:'极简黑框',   frame:{ type:'black',  borderWidth:8,  matWidth:48, matColor:'#ffffff', glass:true, shadow:true } },
+  { key:'white-museum',   name:'美术馆白',   frame:{ type:'white',  borderWidth:14, matWidth:64, matColor:'#f4f1ea', glass:true, shadow:true } },
+  { key:'brass-vintage',  name:'黄铜复古',   frame:{ type:'brass',  borderWidth:8,  matWidth:36, matColor:'#ddd6c8', glass:true, shadow:true } }
+];
 const WALLS = [
   { key:'snow', name:'雪白', color:'#faf9f7' },
   { key:'ivory', name:'米白', color:'#f4f0e8' },
@@ -568,10 +611,20 @@ const Store = {
   works: [],
   currentId: null,
   view: 'scene',
-  hangMode: 'home',     // home | edit
-  settings: { wall:'snow', light:'warm', spot:0.7, mode:'single' }
+  hangMode: 'home',
+  libraryQuery: '',
+  librarySort: 'newest',
+  _slide: null,
+  settings: {
+    wall:'snow', light:'warm', spot:0.7,
+    mode:'single', autoPlay:false, autoInterval:5
+  }
 };
 let editing = null;
+let importMode = 'merge';
+let autoTimer = null;
+let deferredPrompt = null;
+let swReg = null;
 
 function defaultFrame(){
   return { type:'walnut', borderWidth:18, matWidth:48,
@@ -580,7 +633,17 @@ function defaultFrame(){
 function currentWork(){
   return Store.works.find(w=>w.id===Store.currentId) || Store.works[0] || null;
 }
+function isSameFrame(a,b){
+  if(!a||!b) return false;
+  return a.type===b.type &&
+    Number(a.borderWidth)===Number(b.borderWidth) &&
+    Number(a.matWidth)===Number(b.matWidth) &&
+    a.matColor===b.matColor &&
+    !!a.glass===!!b.glass &&
+    !!a.shadow===!!b.shadow;
+}
 
+/* ---------- IndexedDB ---------- */
 const DB = {
   db:null,
   open(){
@@ -634,6 +697,140 @@ const DB = {
   }
 };
 
+/* ---------- EXIF 读取（轻量） ---------- */
+function readExif(file){
+  return new Promise(resolve=>{
+    if(!file) return resolve(null);
+    const isJpeg = file.type==='image/jpeg' || file.type==='image/jpg' || /\.jpe?g$/i.test(file.name);
+    if(!isJpeg) return resolve(null);
+
+    const MAX = 256*1024;
+    const slice = file.slice(0, Math.min(file.size, MAX));
+    const fr = new FileReader();
+    fr.onload = ()=>{
+      try{
+        const buf = fr.result;
+        const dv = new DataView(buf);
+        if(dv.byteLength < 4 || dv.getUint16(0)!==0xFFD8) return resolve(null);
+
+        let offset=2;
+        while(offset+4 < dv.byteLength){
+          if(dv.getUint8(offset)!==0xFF){ offset++; continue; }
+          const marker = dv.getUint8(offset+1);
+          if(marker===0xDA || marker===0xD9) break;
+          const len = dv.getUint16(offset+2);
+          if(marker===0xE1 && len>=8){
+            const start = offset+4;
+            const head = String.fromCharCode(
+              dv.getUint8(start),dv.getUint8(start+1),
+              dv.getUint8(start+2),dv.getUint8(start+3)
+            );
+            if(head==='Exif'){
+              resolve(parseTiff(dv, start+6));
+              return;
+            }
+          }
+          if(len<2) break;
+          offset += 2 + len;
+        }
+        resolve(null);
+      }catch(_){ resolve(null); }
+    };
+    fr.onerror = ()=>resolve(null);
+    fr.readAsArrayBuffer(slice);
+  });
+}
+
+function parseTiff(dv, tiff){
+  const order = dv.getUint16(tiff);
+  const little = order===0x4949;
+  const u16 = o=>dv.getUint16(o,little);
+  const u32 = o=>dv.getUint32(o,little);
+  if(u16(tiff+2)!==42) return null;
+
+  const ifd0 = tiff + u32(tiff+4);
+  const tags = {};
+  let exifIfd = 0;
+
+  const readAscii = (off,len)=>{
+    let s='';
+    for(let i=0;i<len && off+i<dv.byteLength;i++){
+      const c=dv.getUint8(off+i);
+      if(c===0) break;
+      s+=String.fromCharCode(c);
+    }
+    return s.trim();
+  };
+  const readRational = (off)=>{
+    if(off+8>dv.byteLength) return null;
+    const num=u32(off), den=u32(off+4);
+    if(!den) return null;
+    return num/den;
+  };
+
+  function readIFD(ifdOffset, isExif){
+    if(!ifdOffset || ifdOffset+2>dv.byteLength) return;
+    const count=u16(ifdOffset);
+    let p=ifdOffset+2;
+    for(let i=0;i<count && p+12<=dv.byteLength;i++,p+=12){
+      const tag=u16(p);
+      const type=u16(p+2);
+      const num=u32(p+4);
+      const valOff=p+8;
+      const typeSize={1:1,2:1,3:2,4:4,5:8,7:1,9:4,10:8}[type]||1;
+      const total=num*typeSize;
+      const dataOff = total>4 ? tiff+u32(valOff) : valOff;
+
+      if(!isExif){
+        if(tag===0x8769) exifIfd = tiff + u32(valOff);
+        if(tag===0x010F) tags.make = readAscii(dataOff,num);
+        if(tag===0x0110) tags.model = readAscii(dataOff,num);
+        if(tag===0x0132) tags.dateTime = readAscii(dataOff,num);
+      }else{
+        if(tag===0x9003) tags.dateOriginal = readAscii(dataOff,num);
+        if(tag===0xA434) tags.lens = readAscii(dataOff,num);
+        if(tag===0x920A) tags.focal = readRational(dataOff);
+        if(tag===0x829D) tags.fnumber = readRational(dataOff);
+        if(tag===0x829A) tags.exposure = readRational(dataOff);
+        if(tag===0x8827) tags.iso = num<=4 ? u16(valOff) : null;
+      }
+    }
+  }
+
+  readIFD(ifd0,false);
+  if(exifIfd) readIFD(exifIfd,true);
+
+  let date='';
+  const rawDate = tags.dateOriginal || tags.dateTime || '';
+  const m = /^(\d{4}):(\d{2}):(\d{2})/.exec(rawDate);
+  if(m) date = `${m[1]}-${m[2]}-${m[3]}`;
+
+  let camera='';
+  const make=(tags.make||'').trim();
+  const model=(tags.model||'').trim();
+  if(make && model){
+    camera = model.toLowerCase().startsWith(make.toLowerCase()) ? model : `${make} ${model}`;
+  }else{
+    camera = make || model || '';
+  }
+
+  let gear='';
+  if(camera && tags.lens) gear = `${camera} · ${tags.lens}`;
+  else if(camera) gear = camera;
+  else if(tags.lens) gear = tags.lens;
+  else{
+    const parts=[];
+    if(tags.focal) parts.push(`${Math.round(tags.focal)}mm`);
+    if(tags.fnumber) parts.push(`f/${(Math.round(tags.fnumber*10)/10)}`);
+    gear = parts.join(' · ');
+  }
+
+  gear = gear.replace(/\s+/g,' ').trim().slice(0,80);
+  if(!date && !gear) return null;
+  return { date, gear };
+}
+
+/* ---------- 图片处理 ---------- */
 async function renderToCanvas(src,maxEdge,quality){
   const w0=src.width||src.naturalWidth;
   const h0=src.height||src.naturalHeight;
@@ -678,6 +875,7 @@ async function processImage(file){
   }
 }
 
+/* ---------- 设置 / 加载 ---------- */
 function loadSettings(){
   try{
     const raw=localStorage.getItem(SETTINGS_KEY);
@@ -716,19 +914,27 @@ async function loadWorks(){
   if(broken) toast(`有 ${broken} 条作品数据不完整，已跳过`,'error',5000);
 }
 
+/* ---------- 上传 ---------- */
 async function handleFiles(fileList){
   const files=Array.from(fileList).filter(f=>f.type.startsWith('image/'));
   if(!files.length){ toast('请选择图片文件','error'); return; }
+
   let ok=0,fail=0; const newIds=[];
   for(let i=0;i<files.length;i++){
     toast(`正在处理 ${i+1}/${files.length}…`,'info',1500);
     try{
-      const p=await processImage(files[i]);
+      const [p, exif] = await Promise.all([
+        processImage(files[i]),
+        readExif(files[i]).catch(()=>null)
+      ]);
       const now=Date.now();
       const work={
         id:uid(),
         title:files[i].name.replace(/\.[^.]+$/,''),
-        date:'',gear:'',note:'',
+        date:exif && exif.date ? exif.date : '',
+        gear:exif && exif.gear ? exif.gear : '',
+        note:'',
+        exifDetected: !!(exif && (exif.date || exif.gear)),
         createdAt:now,updatedAt:now,
         width:p.width,height:p.height,
         image:p.image,thumb:p.thumb,
@@ -747,13 +953,14 @@ async function handleFiles(fileList){
     const firstId = newIds[0] || (Store.works[0]&&Store.works[0].id);
     if(firstId){
       goHangEdit(firstId);
-      toast(`已上传 ${ok} 张${fail?`，${fail} 张失败`:''}，先调整第一张的装裱`,'success',3400);
+      toast(`已上传 ${ok} 张${fail?`，${fail} 张失败`:''}，已自动读取可用的拍摄信息`,'success',3400);
     }
   }else{
     renderAll();
   }
 }
 
+/* ---------- 渲染：展厅 ---------- */
 function frameClass(type){
   return 'frame--' + (FRAME_MAP[type]?type:'walnut');
 }
@@ -766,6 +973,7 @@ function artworkHTML(w,withLabel,opts={}){
   const cls=['artwork'];
   if(!f.glass) cls.push('artwork--noglass');
   if(!f.shadow) cls.push('artwork--noshadow');
+  if(opts.slideClass) cls.push(opts.slideClass);
   const openAttr=opts.clickable?` data-open="${esc(w.id)}"`:'';
   const meta=[w.date,w.gear].filter(Boolean).map(esc).join(' · ');
   const caption=withLabel
@@ -794,9 +1002,13 @@ function renderSceneToolbar(){
   if(!Store.works.length){ bar.style.display='none'; bar.innerHTML=''; return; }
   bar.style.display='flex';
   const mode=Store.settings.mode;
+  const autoBtn = (mode==='single' && Store.works.length>1)
+    ? `<button data-action="toggle-autoplay" title="自动播放">${Store.settings.autoPlay?'⏸ 暂停':'▶ 自动'}</button>`
+    : '';
   bar.innerHTML=`
     <button data-scene-mode="single" class="${mode==='single'?'is-on':''}">单幅</button>
     <button data-scene-mode="grid" class="${mode==='grid'?'is-on':''}">多幅</button>
+    ${autoBtn}
   `;
 }
 
@@ -826,26 +1038,63 @@ function renderScene(){
            <span>${idx+1} / ${works.length}</span>
            <button data-action="next" aria-label="下一幅">›</button>
          </div>` : '';
-    stage.innerHTML=artworkHTML(w,true)+nav;
+    const slideClass = Store._slide ? `slide-${Store._slide}` : '';
+    stage.innerHTML=artworkHTML(w,true,{slideClass})+nav;
+    Store._slide=null;
   }else{
     stage.className='stage stage--grid';
     stage.innerHTML=works.map(w=>artworkHTML(w,false,{clickable:true})).join('');
   }
 }
 
-function step(dir){
+function step(dir, fromAuto=false){
   const works=Store.works; if(works.length<2) return;
   const i=works.findIndex(w=>w.id===Store.currentId);
   const n=(i+dir+works.length)%works.length;
+  Store._slide = dir>0 ? 'left' : 'right';
   Store.currentId=works[n].id;
   renderScene();
+  if(!fromAuto) syncAutoPlay();
+}
+
+function clearAutoPlay(){
+  if(autoTimer){ clearInterval(autoTimer); autoTimer=null; }
+}
+function syncAutoPlay(){
+  clearAutoPlay();
+  if(!Store.settings.autoPlay) return;
+  if(Store.view!=='scene' || Store.settings.mode!=='single' || Store.works.length<2) return;
+  const ms=Math.max(2500, (Number(Store.settings.autoInterval)||5)*1000);
+  autoTimer=setInterval(()=>step(1,true),ms);
+}
+
+/* ---------- 渲染：作品库 ---------- */
+function getFilteredWorks(){
+  const q=Store.libraryQuery.trim().toLowerCase();
+  let list=Store.works.filter(w=>{
+    if(!q) return true;
+    return [w.title,w.date,w.gear,w.note].some(v=>String(v||'').toLowerCase().includes(q));
+  });
+  const sort=Store.librarySort;
+  list=list.slice();
+  if(sort==='oldest') list.sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
+  else if(sort==='title') list.sort((a,b)=>String(a.title||'').localeCompare(String(b.title||''),'zh'));
+  else if(sort==='date') list.sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+  else list.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+  return list;
 }
 
 function renderLibrary(){
   const grid=$('#libraryGrid'); const count=$('#libraryCount');
   if(!grid) return;
-  count.textContent=Store.works.length
-    ? `共 ${Store.works.length} 幅 · 点卡片看展，点「装裱」改画框`
+
+  const search=$('#libSearch'), sortSel=$('#libSort');
+  if(search && search.value!==Store.libraryQuery) search.value=Store.libraryQuery;
+  if(sortSel && sortSel.value!==Store.librarySort) sortSel.value=Store.librarySort;
+
+  const list=getFilteredWorks();
+  count.textContent = Store.works.length
+    ? `共 ${Store.works.length} 幅${list.length!==Store.works.length?` · 筛选出 ${list.length} 幅`:''} · 点卡片看展，点「装裱」改画框`
     : '还没有作品';
 
   if(!Store.works.length){
@@ -858,7 +1107,17 @@ function renderLibrary(){
     return;
   }
 
-  grid.innerHTML=Store.works.map(w=>`
+  if(!list.length){
+    grid.innerHTML=`<div class="empty">
+      <div class="empty__icon">🔍</div>
+      <h2>没有匹配的作品</h2>
+      <p>换个关键词，或清除搜索条件。</p>
+      <button class="btn" data-action="clear-search">清除搜索</button>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML=list.map(w=>`
     <div class="card" data-open="${esc(w.id)}">
       <div class="card__thumb"><img src="${w._thumbUrl}" alt="${esc(w.title||'')}" loading="lazy"></div>
       <div class="card__body">
@@ -872,7 +1131,7 @@ function renderLibrary(){
     </div>`).join('');
 }
 
-/* 挂画一级 */
+/* ---------- 渲染：挂画 ---------- */
 function renderHangHome(){
   const box=$('#hangExisting'); if(!box) return;
   if(!Store.works.length){
@@ -901,7 +1160,6 @@ function renderHangHome(){
   `;
 }
 
-/* 挂画二级 */
 function resetEditing(){
   const w=currentWork();
   if(!w){ editing=null; return; }
@@ -924,6 +1182,9 @@ function renderHangEditor(){
   if(sub) sub.textContent=`正在编辑：${editing.title||'未命名'}`;
 
   const f=editing.frame;
+  const exifHint = w.exifDetected
+    ? `<p class="hint"><span class="badge">已读取 EXIF</span> 拍摄日期与器材已自动填入，可手动修改。</p>`
+    : '';
 
   box.innerHTML=`
     <div class="hang__preview" id="hangPreview">
@@ -931,6 +1192,15 @@ function renderHangEditor(){
     </div>
 
     <div class="panel" style="margin-top:12px">
+      <h2>风格预设</h2>
+      <div class="chips">
+        ${PRESETS.map(p=>`
+          <button class="chip ${isSameFrame(p.frame,f)?'is-on':''}" data-preset="${p.key}">${p.name}</button>
+        `).join('')}
+      </div>
+    </div>
+
+    <div class="panel">
       <h2>画框</h2>
       <div class="swatches">
         ${FRAMES.map(fr=>`
@@ -968,6 +1238,7 @@ function renderHangEditor(){
 
     <div class="panel">
       <h2>展签信息</h2>
+      ${exifHint}
       <label class="field"><span>标题</span><input type="text" id="f-title" value="${esc(editing.title)}" placeholder="例如：午后的窗"></label>
       <label class="field"><span>拍摄日期</span><input type="text" id="f-date" value="${esc(editing.date)}" placeholder="2024-05-12"></label>
       <label class="field"><span>器材 / 镜头</span><input type="text" id="f-gear" value="${esc(editing.gear)}" placeholder="Sony A7M4 · 35mm f/1.4"></label>
@@ -1015,6 +1286,10 @@ function syncHangForm(){
   const shadow=$('#f-shadow'); if(shadow) shadow.checked=f.shadow;
   $$('[data-frame]').forEach(b=>b.classList.toggle('is-on',b.dataset.frame===f.type));
   $$('[data-mat]').forEach(b=>b.classList.toggle('is-on',b.dataset.mat===f.matColor));
+  $$('[data-preset]').forEach(b=>{
+    const p=PRESETS.find(x=>x.key===b.dataset.preset);
+    b.classList.toggle('is-on', !!(p && isSameFrame(p.frame,f)));
+  });
   syncHangPreview();
 }
 
@@ -1022,7 +1297,7 @@ async function saveHang(){
   if(!editing){ toast('没有可保存的作品','error'); return; }
   const work=Store.works.find(w=>w.id===editing.id);
   if(!work){ toast('作品不存在，可能已被删除','error'); return; }
-  work.title=editing.title.trim();
+  work.title=(editing.title.trim()||'未命名作品');
   work.date=editing.date.trim();
   work.gear=editing.gear.trim();
   work.note=editing.note.trim();
@@ -1037,6 +1312,7 @@ async function saveHang(){
   editing=null;
   renderAll();
   setActiveViewUI('scene');
+  renderScene();
   toast('已挂到猪蛋画廊的墙上','success');
 }
 
@@ -1056,8 +1332,21 @@ function goHangHome(){
   renderHangView();
 }
 
+/* ---------- 渲染：我的 ---------- */
+function updateNetStatus(){
+  const el=$('#netStatus'); if(!el) return;
+  if(navigator.onLine){
+    el.textContent='在线 · 已启用离线缓存，断网后仍可打开画廊';
+    el.style.color='var(--ink-3)';
+  }else{
+    el.textContent='当前离线 · 本地画廊仍可正常使用';
+    el.style.color='#b3261e';
+  }
+}
+
 function renderMe(){
   const s=Store.settings;
+
   const wallBox=$('#wallChips');
   if(wallBox){
     wallBox.innerHTML=WALLS.map(w=>
@@ -1074,11 +1363,15 @@ function renderMe(){
       <button class="chip ${s.mode==='single'?'is-on':''}" data-mode="single">单幅</button>
       <button class="chip ${s.mode==='grid'?'is-on':''}" data-mode="grid">多幅</button>`;
   }
+  const autoToggle=$('#autoPlayToggle');
+  if(autoToggle) autoToggle.checked=!!s.autoPlay;
+
   const spot=$('#spotRange'), spotVal=$('#spotVal');
   if(spot){
     spot.value=Math.round(s.spot*100);
     if(spotVal) spotVal.textContent=Math.round(s.spot*100);
   }
+  updateNetStatus();
 }
 
 async function updateStorageInfo(){
@@ -1093,6 +1386,7 @@ async function updateStorageInfo(){
   el.textContent=`猪蛋画廊共 ${Store.works.length} 幅作品${extra}`;
 }
 
+/* ---------- 环境与总渲染 ---------- */
 function applySceneSettings(){
   const s=Store.settings;
   const wall=WALLS.find(w=>w.key===s.wall)||WALLS[0];
@@ -1113,12 +1407,15 @@ function renderAll(){
   renderHangView();
   renderMe();
   updateStorageInfo();
+  syncAutoPlay();
 }
 
 function setActiveViewUI(name){
   Store.view=name;
   $$('.view').forEach(v=>v.classList.toggle('is-active',v.id==='view-'+name));
   $$('.tabbar__btn').forEach(b=>b.classList.toggle('is-active',b.dataset.view===name));
+  if(name==='scene') syncAutoPlay();
+  else clearAutoPlay();
 }
 
 function switchView(name){
@@ -1133,6 +1430,7 @@ function switchView(name){
   else if(name==='me'){ renderMe(); updateStorageInfo(); }
 }
 
+/* ---------- 删除 / 清空 ---------- */
 async function deleteWork(id){
   const w=Store.works.find(x=>x.id===id); if(!w) return;
   if(!confirm(`删除「${w.title||'未命名'}」？此操作不可恢复。`)) return;
@@ -1162,6 +1460,7 @@ async function clearAll(){
   }catch(e){ toast('清空失败：'+describeError(e),'error',4600); }
 }
 
+/* ---------- 导出展厅效果图 ---------- */
 function loadImage(src){
   return new Promise((resolve,reject)=>{
     const img=new Image();
@@ -1171,13 +1470,7 @@ function loadImage(src){
   });
 }
 
-function drawSceneCanvas(work,img){
-  const W=1600,H=1000;
-  const canvas=document.createElement('canvas');
-  canvas.width=W; canvas.height=H;
-  const ctx=canvas.getContext('2d');
-  const floorY=Math.round(H*0.82);
-  const f=work.frame||defaultFrame();
+function drawRoomBackground(ctx,W,H,floorY){
   const wallColor=(WALLS.find(w=>w.key===Store.settings.wall)||WALLS[0]).color;
   const lightCfg=LIGHTS[Store.settings.light]||LIGHTS.warm;
   const p=Number(Store.settings.spot)||0;
@@ -1199,17 +1492,9 @@ function drawSceneCanvas(work,img){
   const floorGrad=ctx.createLinearGradient(0,floorY,0,H);
   floorGrad.addColorStop(0,'#e9e5dd'); floorGrad.addColorStop(1,'#d2cdc3');
   ctx.fillStyle=floorGrad; ctx.fillRect(0,floorY+3,W,H-floorY);
+}
 
-  const iw=img.naturalWidth||img.width, ih=img.naturalHeight||img.height;
-  const maxW=W*0.44,maxH=floorY*0.58;
-  const s=Math.min(maxW/iw,maxH/ih);
-  const dw=Math.round(iw*s),dh=Math.round(ih*s);
-  const bw=Math.round((f.borderWidth??18)*1.3);
-  const mw=Math.round((f.matWidth??48)*1.3);
-  const fw=dw+2*(bw+mw),fh=dh+2*(bw+mw);
-  const fx=Math.round((W-fw)/2);
-  const fy=Math.max(28,Math.round((floorY-fh)/2-34));
-
+function drawFrameBox(ctx,fx,fy,fw,fh,f,bw,mw,img,iw,ih,dw,dh){
   if(f.shadow){
     ctx.save();
     ctx.shadowColor='rgba(0,0,0,.34)';
@@ -1217,7 +1502,6 @@ function drawSceneCanvas(work,img){
     ctx.fillStyle='#000'; ctx.fillRect(fx,fy,fw,fh);
     ctx.restore();
   }
-
   const fill=FRAME_FILL[f.type]||FRAME_FILL.walnut;
   const frameGrad=ctx.createLinearGradient(fx,fy,fx+fw,fy+fh);
   frameGrad.addColorStop(0,fill[0]); frameGrad.addColorStop(1,fill[1]);
@@ -1227,8 +1511,7 @@ function drawSceneCanvas(work,img){
     ctx.fillStyle=f.matColor||'#f4f1ea';
     ctx.fillRect(fx+bw,fy+bw,fw-2*bw,fh-2*bw);
   }
-
-  const ix=fx+bw+mw,iy=fy+bw+mw;
+  const ix=fx+bw+mw, iy=fy+bw+mw;
   ctx.drawImage(img,ix,iy,dw,dh);
 
   if(f.glass){
@@ -1240,6 +1523,29 @@ function drawSceneCanvas(work,img){
     g.addColorStop(.62,'rgba(255,255,255,0)');
     ctx.fillStyle=g; ctx.fillRect(ix,iy,dw,dh);
   }
+}
+
+function drawSceneCanvas(work,img){
+  const W=1600,H=1000;
+  const canvas=document.createElement('canvas');
+  canvas.width=W; canvas.height=H;
+  const ctx=canvas.getContext('2d');
+  const floorY=Math.round(H*0.82);
+  const f=work.frame||defaultFrame();
+
+  drawRoomBackground(ctx,W,H,floorY);
+
+  const iw=img.naturalWidth||img.width, ih=img.naturalHeight||img.height;
+  const maxW=W*0.44,maxH=floorY*0.58;
+  const s=Math.min(maxW/iw,maxH/ih);
+  const dw=Math.round(iw*s),dh=Math.round(ih*s);
+  const bw=Math.round((f.borderWidth??18)*1.3);
+  const mw=Math.round((f.matWidth??48)*1.3);
+  const fw=dw+2*(bw+mw),fh=dh+2*(bw+mw);
+  const fx=Math.round((W-fw)/2);
+  const fy=Math.max(28,Math.round((floorY-fh)/2-34));
+
+  drawFrameBox(ctx,fx,fy,fw,fh,f,bw,mw,img,iw,ih,dw,dh);
 
   const textTop=Math.min(fy+fh+52,floorY-20);
   ctx.textAlign='center';
@@ -1250,7 +1556,7 @@ function drawSceneCanvas(work,img){
   if(meta){
     ctx.fillStyle='#8c8c8c';
     ctx.font='17px system-ui,-apple-system,"PingFang SC",sans-serif';
-    ctx.fillText(meta,W/2,textTop+30);
+    ctx.fillText(meta,W/2,textTop+30,W-160);
   }
 
   return new Promise((resolve,reject)=>{
@@ -1258,15 +1564,89 @@ function drawSceneCanvas(work,img){
   });
 }
 
+function drawMultiSceneCanvas(entries){
+  const W=1600,H=1000;
+  const canvas=document.createElement('canvas');
+  canvas.width=W; canvas.height=H;
+  const ctx=canvas.getContext('2d');
+  const floorY=820;
+
+  drawRoomBackground(ctx,W,H,floorY);
+
+  const n=entries.length;
+  const cols = n<=1 ? 1 : n<=4 ? 2 : 3;
+  const rows = Math.ceil(n/cols);
+  const marginX=110, marginTop=55, marginBottom=135;
+  const cellW=(W-marginX*2)/cols;
+  const cellH=(floorY-marginTop-marginBottom)/rows;
+
+  entries.forEach(({work,img},idx)=>{
+    const col=idx%cols, row=Math.floor(idx/cols);
+    const cx=marginX+col*cellW+cellW/2;
+    const cellTop=marginTop+row*cellH;
+    const cy=cellTop+cellH/2-18;
+
+    const f=work.frame||defaultFrame();
+    const maxW=cellW-42;
+    const maxH=cellH-54;
+
+    const bw=Math.max(2,Math.round((f.borderWidth??18)*0.36));
+    const mw=Math.max(0,Math.round((f.matWidth??48)*0.32));
+
+    const iw=img.naturalWidth||img.width;
+    const ih=img.naturalHeight||img.height;
+    const availW=Math.max(24,maxW-2*(bw+mw));
+    const availH=Math.max(24,maxH-2*(bw+mw));
+    const s=Math.min(availW/iw,availH/ih);
+    const dw=Math.max(1,Math.round(iw*s));
+    const dh=Math.max(1,Math.round(ih*s));
+    const fw=dw+2*(bw+mw), fh=dh+2*(bw+mw);
+    const fx=Math.round(cx-fw/2);
+    const fy=Math.round(cy-fh/2);
+
+    drawFrameBox(ctx,fx,fy,fw,fh,f,bw,mw,img,iw,ih,dw,dh);
+
+    const titleY=Math.min(fy+fh+26, floorY-24);
+    ctx.textAlign='center';
+    ctx.fillStyle='#232323';
+    ctx.font='600 15px system-ui,-apple-system,"PingFang SC",sans-serif';
+    ctx.fillText(work.title||'未命名作品',cx,titleY,maxW);
+
+    const meta=[work.date,work.gear].filter(Boolean).join(' · ');
+    if(meta){
+      ctx.fillStyle='#8c8c8c';
+      ctx.font='12px system-ui,-apple-system,"PingFang SC",sans-serif';
+      ctx.fillText(meta,cx,titleY+20,maxW);
+    }
+  });
+
+  return new Promise((resolve,reject)=>{
+    canvas.toBlob(b=>b?resolve(b):reject(new Error('效果图生成失败')),'image/jpeg',0.92);
+  });
+}
+
 async function exportScene(){
-  const work=currentWork();
-  if(!work){ toast('展厅里还没有作品','error'); return; }
-  toast('正在生成效果图…','info',1800);
+  if(!Store.works.length){ toast('展厅里还没有作品','error'); return; }
+  toast('正在生成展厅效果图…','info',2000);
   try{
-    const img=await loadImage(work._imageUrl);
-    const blob=await drawSceneCanvas(work,img);
-    const safeName=(work.title||'scene').replace(/[\\/:*?"<>|]/g,'_');
-    downloadBlob(blob,`zhudan-gallery-${safeName}.jpg`);
+    if(Store.settings.mode==='single'){
+      const work=currentWork();
+      if(!work){ toast('没有可导出的作品','error'); return; }
+      const img=await loadImage(work._imageUrl);
+      const blob=await drawSceneCanvas(work,img);
+      const safeName=(work.title||'scene').replace(/[\\/:*?"<>|]/g,'_');
+      downloadBlob(blob,`zhudan-gallery-${safeName}.jpg`);
+    }else{
+      const list=Store.works.slice(0,9);
+      const entries=[];
+      for(const w of list){
+        const img=await loadImage(w._imageUrl);
+        entries.push({ work:w, img });
+      }
+      const blob=await drawMultiSceneCanvas(entries);
+      const stamp=new Date().toISOString().slice(0,10);
+      downloadBlob(blob,`zhudan-gallery-wall-${stamp}.jpg`);
+    }
     toast('效果图已导出','success');
   }catch(e){
     console.error('[猪蛋画廊] 导出失败',e);
@@ -1274,6 +1654,7 @@ async function exportScene(){
   }
 }
 
+/* ---------- 备份 / 恢复 ---------- */
 function blobToDataURL(blob){
   return new Promise((resolve,reject)=>{
     const fr=new FileReader();
@@ -1331,6 +1712,13 @@ async function importBackup(file){
   if(!data||!Array.isArray(data.works)){
     toast('备份格式不正确：缺少 works 字段','error',4600); return;
   }
+
+  if(importMode==='replace'){
+    if(Store.works.length && !confirm('覆盖导入会先清空当前全部作品，确定继续？')) return;
+    try{ await DB.clear(); }
+    catch(e){ toast('清空失败：'+describeError(e),'error',4600); return; }
+  }
+
   let ok=0,skip=0;
   for(let i=0;i<data.works.length;i++){
     const item=data.works[i];
@@ -1359,7 +1747,8 @@ async function importBackup(file){
   toast(`导入完成：成功 ${ok} 张${skip?`，跳过 ${skip} 张`:''}`,ok?'success':'error',4200);
 }
 
-function handleAction(action,el){
+/* ---------- 动作 ---------- */
+async function handleAction(action,el){
   switch(action){
     case 'go-hang': switchView('hang'); break;
     case 'pick': $('#fileInput').click(); break;
@@ -1369,9 +1758,51 @@ function handleAction(action,el){
     case 'save-hang': saveHang(); break;
     case 'delete': deleteWork(el.dataset.id); break;
     case 'edit': goHangEdit(el.dataset.id); break;
+    case 'clear-search':
+      Store.libraryQuery='';
+      renderLibrary();
+      break;
+    case 'toggle-autoplay':
+      Store.settings.autoPlay=!Store.settings.autoPlay;
+      saveSettings();
+      renderSceneToolbar();
+      renderMe();
+      syncAutoPlay();
+      toast(Store.settings.autoPlay?'已开启自动播放':'已暂停自动播放','info');
+      break;
     case 'export-scene': exportScene(); break;
     case 'export-json': exportBackup(); break;
-    case 'import-json': $('#importInput').click(); break;
+    case 'import-json':
+      importMode='merge';
+      $('#importInput').click();
+      break;
+    case 'import-json-replace':
+      importMode='replace';
+      $('#importInput').click();
+      break;
+    case 'install-pwa':
+      if(deferredPrompt){
+        try{
+          deferredPrompt.prompt();
+          const { outcome }=await deferredPrompt.userChoice;
+          deferredPrompt=null;
+          if(outcome==='accepted') toast('已添加到桌面','success');
+          else toast('已取消安装','info');
+        }catch(_){ toast('安装提示失败','error'); }
+      }else{
+        toast('当前浏览器未提供安装提示，可通过浏览器菜单“添加到主屏幕”','info',3800);
+      }
+      break;
+    case 'check-update':
+      if(swReg){
+        try{
+          await swReg.update();
+          toast('已检查更新；如有新版本，刷新页面生效','info',3200);
+        }catch(_){ toast('检查更新失败','error'); }
+      }else{
+        toast('Service Worker 尚未注册（可能是本地文件打开或未上传 sw.js）','error',4200);
+      }
+      break;
     case 'clear-all': clearAll(); break;
   }
 }
@@ -1390,6 +1821,7 @@ function bindEvents(){
       saveSettings();
       renderScene();
       renderMe();
+      syncAutoPlay();
       return;
     }
 
@@ -1400,6 +1832,15 @@ function bindEvents(){
     }
 
     if(editing){
+      const presetEl=e.target.closest('[data-preset]');
+      if(presetEl){
+        const p=PRESETS.find(x=>x.key===presetEl.dataset.preset);
+        if(p){
+          editing.frame=Object.assign({},p.frame);
+          syncHangForm();
+        }
+        return;
+      }
       const frameEl=e.target.closest('[data-frame]');
       if(frameEl){
         const key=frameEl.dataset.frame;
@@ -1418,7 +1859,7 @@ function bindEvents(){
     if(lightEl){ Store.settings.light=lightEl.dataset.light; saveSettings(); applySceneSettings(); renderMe(); return; }
 
     const modeEl=e.target.closest('[data-mode]');
-    if(modeEl){ Store.settings.mode=modeEl.dataset.mode; saveSettings(); renderMe(); renderScene(); return; }
+    if(modeEl){ Store.settings.mode=modeEl.dataset.mode; saveSettings(); renderMe(); renderScene(); syncAutoPlay(); return; }
 
     const openEl=e.target.closest('[data-open]');
     if(openEl){
@@ -1441,6 +1882,21 @@ function bindEvents(){
     e.target.value='';
   });
 
+  const libSearch=$('#libSearch');
+  if(libSearch){
+    libSearch.addEventListener('input',()=>{
+      Store.libraryQuery=libSearch.value;
+      renderLibrary();
+    });
+  }
+  const libSort=$('#libSort');
+  if(libSort){
+    libSort.addEventListener('change',()=>{
+      Store.librarySort=libSort.value;
+      renderLibrary();
+    });
+  }
+
   $('#hangEditor').addEventListener('input',e=>{
     if(!editing) return;
     const t=e.target;
@@ -1459,6 +1915,16 @@ function bindEvents(){
       case 'f-shadow': editing.frame.shadow=t.checked; syncHangPreview(); break;
     }
   });
+
+  const autoToggle=$('#autoPlayToggle');
+  if(autoToggle){
+    autoToggle.addEventListener('change',()=>{
+      Store.settings.autoPlay=autoToggle.checked;
+      saveSettings();
+      renderSceneToolbar();
+      syncAutoPlay();
+    });
+  }
 
   $('#spotRange').addEventListener('input',e=>{
     Store.settings.spot=Number(e.target.value)/100;
@@ -1486,16 +1952,27 @@ function bindEvents(){
 
   document.addEventListener('keydown',e=>{
     if(Store.view!=='scene'||Store.settings.mode!=='single') return;
+    if(e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
     if(e.key==='ArrowLeft'){ e.preventDefault(); step(-1); }
     if(e.key==='ArrowRight'){ e.preventDefault(); step(1); }
   });
+
+  window.addEventListener('online',()=>{ updateNetStatus(); toast('网络已恢复','info'); });
+  window.addEventListener('offline',()=>{ updateNetStatus(); toast('已离线，本地画廊仍可用','info',3000); });
 }
+
+/* ---------- PWA ---------- */
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();
+  deferredPrompt=e;
+});
 
 function registerSW(){
   if(!('serviceWorker' in navigator)) return;
   if(location.protocol==='file:') return;
   window.addEventListener('load',()=>{
     navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
+      swReg=reg;
       reg.update().catch(()=>{});
       reg.addEventListener('updatefound',()=>{
         const nw=reg.installing; if(!nw) return;
@@ -1509,6 +1986,7 @@ function registerSW(){
   });
 }
 
+/* ---------- 启动 ---------- */
 async function boot(){
   loadSettings();
   registerSW();
@@ -1527,6 +2005,7 @@ async function boot(){
   bindEvents();
   renderAll();
   switchView('scene');
+  updateNetStatus();
   if(navigator.storage && navigator.storage.persist){
     navigator.storage.persist().catch(()=>{});
   }
