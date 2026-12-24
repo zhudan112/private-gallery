@@ -1,9 +1,11 @@
-const CACHE = 'zhudan-gallery-v2';
+const CACHE = 'zhudan-gallery-v4';
+const CORE = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(
-    caches.open(CACHE).then(c => c.addAll(['./', './index.html', './manifest.json']))
-  );
+  e.waitUntil((async () => {
+    const c = await caches.open(CACHE);
+    await Promise.all(CORE.map(url => c.add(url).catch(() => {})));
+  })());
   self.skipWaiting();
 });
 
@@ -18,22 +20,27 @@ self.addEventListener('activate', e => {
 
 self.addEventListener('fetch', e => {
   const req = e.request;
+  if (req.method !== 'GET') return;
+
+  const url = new URL(req.url);
+  if (url.origin !== location.origin) return;
+
   const isHTML = req.mode === 'navigate' ||
     (req.headers.get('accept') || '').includes('text/html');
 
   if (isHTML) {
-    e.respondWith(
-      fetch(req).then(res => {
-        const copy = res.clone();
-        caches.open(CACHE).then(c => c.put(req, copy));
+    e.respondWith((async () => {
+      try {
+        const res = await fetch(req);
+        const c = await caches.open(CACHE);
+        c.put(req, res.clone()).catch(() => {});
         return res;
-      }).catch(() =>
-        caches.match(req).then(r => r || caches.match('./index.html'))
-      )
-    );
+      } catch (_) {
+        const cached = await caches.match(req);
+        return cached || caches.match('./index.html');
+      }
+    })());
   } else {
-    e.respondWith(
-      caches.match(req).then(r => r || fetch(req))
-    );
+    e.respondWith(caches.match(req).then(r => r || fetch(req)));
   }
 });
