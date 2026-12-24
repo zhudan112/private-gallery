@@ -1,4 +1,4 @@
-const CACHE = 'zhudan-gallery-v6';
+const CACHE = 'zhudan-gallery-v7';
 const CORE = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', e => {
