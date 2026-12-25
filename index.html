@@ -468,6 +468,18 @@ input[type=range]::-webkit-slider-thumb{
 .swatch--forest{background:linear-gradient(135deg,#2f4c3e,#16261e)}
 .swatch--navy{background:linear-gradient(135deg,#243a52,#111d2a)}
 .swatch--none{background:repeating-linear-gradient(45deg,#fff 0 5px,#eee 5px 10px);color:#666}
+.swatch--champagne-gold{background:linear-gradient(135deg,#f0d8b0,#c8a470)}
+.swatch--bronze{background:linear-gradient(135deg,#9b6b43,#634228)}
+.swatch--matte-black{background:linear-gradient(135deg,#222222,#141414)}
+.swatch--ivory-white{background:linear-gradient(135deg,#fffffb,#ece8dd)}
+.swatch--light-oak{background:linear-gradient(135deg,#e2c8a4,#b8966e)}
+.swatch--sandalwood{background:linear-gradient(135deg,#703e2a,#442416)}
+.swatch--bronze-green{background:linear-gradient(135deg,#74847c,#48544e)}
+.swatch--copper{background:linear-gradient(135deg,#b86b49,#80422b)}
+.swatch--matte-silver{background:linear-gradient(135deg,#c8cdd2,#888e94)}
+.swatch--charcoal-brown{background:linear-gradient(135deg,#48382e,#2c221c)}
+.swatch--pearl-white{background:linear-gradient(135deg,#fcfcfe,#e2e2e6)}
+.swatch--vintage-oak{background:linear-gradient(135deg,#b9a284,#8d7558)}
 
 .switch{
   display:flex;align-items:center;justify-content:space-between;gap:12px;
@@ -839,8 +851,23 @@ const FRAMES = [
   { key:'rose-gold',   name:'玫瑰金',   bw:8  },
   { key:'forest',      name:'墨绿框',   bw:12 },
   { key:'navy',        name:'海蓝框',   bw:12 },
+  //=====新增画框开始=====
+  { key:'champagne-gold', name:'香槟金', bw:8 },
+  { key:'bronze',         name:'古铜',   bw:9 },
+  { key:'matte-black',    name:'哑光黑', bw:10 },
+  { key:'ivory-white',    name:'象牙白', bw:16 },
+  { key:'light-oak',      name:'浅橡木', bw:17 },
+  { key:'sandalwood',     name:'檀木',   bw:19 },
+  { key:'bronze-green',   name:'青古铜', bw:8 },
+  { key:'copper',         name:'紫铜',   bw:8 },
+  { key:'matte-silver',   name:'磨砂银', bw:9 },
+  { key:'charcoal-brown', name:'炭棕木', bw:18 },
+  { key:'pearl-white',    name:'珍珠白', bw:15 },
+  { key:'vintage-oak',    name:'做旧原木',bw:17},
+  //=====新增画框结束=====
   { key:'none',        name:'无框',     bw:0  }
 ];
+
 const FRAME_MAP=Object.fromEntries(FRAMES.map(f=>[f.key,f]));
 const FRAME_FILL={
   walnut:['#5e3d26','#33200f'],
@@ -855,8 +882,22 @@ const FRAME_FILL={
   'rose-gold':['#e9bcb2','#b77f73'],
   forest:['#2f4c3e','#16261e'],
   navy:['#243a52','#111d2a'],
+  //====新增画框渐变====
+  'champagne-gold':['#f0d8b0','#c8a470'],
+  bronze:['#9b6b43','#634228'],
+  'matte-black':['#222222','#141414'],
+  'ivory-white':['#fffffb','#ece8dd'],
+  'light-oak':['#e2c8a4','#b8966e'],
+  sandalwood:['#703e2a','#442416'],
+  'bronze-green':['#74847c','#48544e'],
+  copper:['#b86b49','#80422b'],
+  'matte-silver':['#c8cdd2','#888e94'],
+  'charcoal-brown':['#48382e','#2c221c'],
+  'pearl-white':['#fcfcfe','#e2e2e6'],
+  'vintage-oak':['#b9a284','#8d7558'],
   none:['rgba(0,0,0,0)','rgba(0,0,0,0)']
 };
+
 
 const MAT_COLORS = [
   { c:'#f4f1ea', n:'象牙' },
@@ -871,8 +912,25 @@ const MAT_COLORS = [
   { c:'#dfe6d8', n:'浅豆绿' },
   { c:'#eedfda', n:'淡粉' },
   { c:'#e5d7b8', n:'香槟' },
+  //====新增艺术卡纸/画纸====
+  { c:'#f7efe0', n:'仿古宣纸' },
+  { c:'#f2e8d5', n:'浅牛皮纸' },
+  { c:'#e3d9c5', n:'复古羊皮纸' },
+  { c:'#e9e2dc', n:'水彩本白' },
+  { c:'#d9d2cc', n:'冷亚麻灰' },
+  { c:'#b8b0a8', n:'中灰卡纸' },
+  { c:'#404040', n:'炭灰卡纸' },
+  { c:'#f0e4dc', n:'裸粉卡纸' },
+  { c:'#e4e9ef', n:'莫兰迪浅蓝' },
+  { c:'#e6ece4', n:'莫兰迪薄荷' },
+  { c:'#efe8ef', n:'莫兰迪香芋' },
+  { c:'#f2ede4', n:'米黄画纸' },
+  { c:'#d4c7b4', n:'赭石卡纸' },
+  { c:'#c9b9a3', n:'浅褐卡纸' },
+  { c:'#dee2e6', n:'冷白卡纸' },
   { c:'transparent', n:'无卡纸' }
 ];
+
 
 const PRESETS=[
   { key:'walnut-classic', name:'经典胡桃木', frame:{ type:'walnut', borderWidth:18, matWidth:56, matColor:'#f4f1ea', glass:true, shadow:true } },
