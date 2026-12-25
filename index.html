@@ -20,7 +20,6 @@
   --line:rgba(31,28,24,.1);
   --line-strong:rgba(31,28,24,.18);
   --accent:#3d2a1c;
-  --accent-ink:#fff;
   --danger:#b3261e;
   --radius:16px;
   --radius-sm:11px;
@@ -31,6 +30,7 @@
   --safe-r:env(safe-area-inset-right,0px);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
 html,body{height:100%;height:100dvh;margin:0;overflow:hidden;background:var(--bg)}
 body{
   color:var(--ink);
@@ -51,7 +51,6 @@ img{max-width:100%}
 .view--scene{padding-bottom:0;overflow:hidden}
 .view--scene.is-active{display:flex;flex-direction:column;overflow:hidden}
 
-/* 通用页头 */
 .page-head{padding:18px 16px 10px}
 .page-head__eyebrow{
   font-size:11px;letter-spacing:.14em;text-transform:uppercase;
@@ -60,7 +59,6 @@ img{max-width:100%}
 .page-head h1{margin:0;font-size:22px;font-weight:680;letter-spacing:.01em}
 .page-head p{margin:5px 0 0;font-size:13px;color:var(--ink-2);line-height:1.6}
 
-/* 底部导航 */
 .tabbar{
   display:flex;flex-shrink:0;
   background:rgba(255,253,249,.94);
@@ -162,7 +160,6 @@ img{max-width:100%}
 }
 .stage__nav .nav-count{font-variant-numeric:tabular-nums;min-width:46px;text-align:center}
 
-/* 作品与画框 */
 .artwork{
   --k:.62;margin:0;display:flex;flex-direction:column;align-items:center;
   gap:10px;max-width:100%;
@@ -181,7 +178,6 @@ img{max-width:100%}
 }
 .artwork--noshadow .artwork__frame{box-shadow:none}
 
-/* 13 种画框 */
 .frame--walnut{background-color:#4a2f1d;background-image:repeating-linear-gradient(92deg,rgba(0,0,0,.13) 0 2px,rgba(255,255,255,.05) 2px 5px),linear-gradient(135deg,#5e3d26,#33200f)}
 .frame--dark-walnut{background:linear-gradient(135deg,#2e1d12,#1a0f08)}
 .frame--oak{background:linear-gradient(135deg,#c49a6c,#9a7146)}
@@ -231,7 +227,7 @@ img{max-width:100%}
 }
 
 /* 作品库 */
-.lib-controls{display:flex;gap:8px;padding:0 16px 12px;flex-wrap:wrap}
+.lib-controls{display:flex;gap:8px;padding:0 16px 8px;flex-wrap:wrap}
 .lib-controls input[type=search],
 .lib-controls select{
   border:1px solid var(--line);border-radius:var(--radius-sm);
@@ -240,39 +236,53 @@ img{max-width:100%}
 }
 .lib-controls input[type=search]{flex:1;min-width:150px}
 .lib-controls select{font-size:13.5px}
+.lib-tools{display:flex;align-items:center;gap:10px;padding:0 16px 10px}
+.lib-tools .hint{margin:0}
 
 .grid{
   display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));
   gap:12px;padding:4px 16px 80px;width:100%;
 }
+#view-library.is-batch .grid{padding-bottom:150px}
 .card{
+  position:relative;
   background:var(--surface);border-radius:var(--radius);
   overflow:hidden;border:1px solid var(--line);cursor:pointer;
   box-shadow:var(--shadow-soft);display:flex;flex-direction:column;
-  transition:transform .16s ease,box-shadow .16s ease;
+  transition:transform .16s ease,box-shadow .16s ease,border-color .16s,background .16s;
 }
 .card:active{transform:scale(.985)}
+.card.is-selected{border-color:var(--accent);background:#faf5ee}
+.card__check{
+  position:absolute;top:8px;left:8px;z-index:2;
+  width:22px;height:22px;border-radius:50%;
+  background:rgba(255,253,249,.92);border:1.5px solid var(--line-strong);
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;color:#fff;line-height:1;
+  box-shadow:0 4px 10px -6px rgba(0,0,0,.4);
+}
+.card__check.is-on{background:var(--accent);border-color:var(--accent)}
 .card__thumb{aspect-ratio:1/1;background:#f1eee7;display:flex;align-items:center;justify-content:center}
 .card__thumb img{width:100%;height:100%;object-fit:contain}
 .card__body{padding:9px 11px 7px;flex:1}
 .card__title{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .card__meta{font-size:11px;color:var(--ink-3);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.card__actions{
-  display:flex;gap:6px;padding:0 9px 9px;
-}
+.card__actions{display:flex;gap:6px;padding:0 9px 9px}
+.view.is-batch .card__actions{display:none}
 .card__btn{
   flex:1;border:1px solid var(--line);background:var(--surface-2);color:var(--ink-2);
   font-size:11.5px;font-weight:550;padding:6px 0;border-radius:9px;cursor:pointer;
 }
 .card__btn--danger{color:var(--danger);border-color:rgba(179,38,30,.2);background:rgba(179,38,30,.05)}
 
-/* 挂画一级 / 二级 */
+/* 挂画 */
 .hang{padding:0 16px 80px;display:flex;flex-direction:column;gap:12px}
 .hang__upload{
   background:var(--surface);border:1px dashed var(--line-strong);
   border-radius:var(--radius);padding:22px 16px;text-align:center;
-  box-shadow:var(--shadow);
+  box-shadow:var(--shadow);transition:border-color .18s,background .18s;
 }
+.hang__upload.is-drag{border-color:var(--accent);background:#faf5ee}
 .hang__upload .btn{width:100%}
 .hang__upload-icon{font-size:28px;margin-bottom:4px;opacity:.75}
 .hang__list-title{
@@ -342,9 +352,7 @@ img{max-width:100%}
   margin:0 0 11px;font-size:12.5px;font-weight:680;color:var(--ink-2);
   letter-spacing:.05em;display:flex;align-items:center;gap:7px;
 }
-.panel h2 .dot{
-  width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.75;flex-shrink:0;
-}
+.panel h2 .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.75;flex-shrink:0}
 
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:6px;
@@ -353,6 +361,7 @@ img{max-width:100%}
   transition:transform .1s,background .16s;
 }
 .btn:active{transform:scale(.985)}
+.btn:disabled{opacity:.4;pointer-events:none}
 .btn--primary{background:var(--accent);color:#fff;border-color:var(--accent)}
 .btn--danger{color:var(--danger);border-color:rgba(179,38,30,.25);background:rgba(179,38,30,.04)}
 .btn--block{width:100%;margin-bottom:9px}
@@ -387,10 +396,7 @@ input[type=range]::-webkit-slider-thumb{
 }
 .chip.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
 
-.swatches{
-  display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));
-  gap:9px;
-}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:9px}
 .swatch{
   width:100%;aspect-ratio:1/1;border-radius:12px;border:2px solid transparent;
   cursor:pointer;position:relative;padding:0;overflow:hidden;
@@ -444,6 +450,61 @@ input[type=range]::-webkit-slider-thumb{
 .empty p{margin:0;font-size:13px;max-width:270px;line-height:1.7}
 .empty .btn{margin-top:10px}
 
+/* 批量操作栏 */
+.batch-bar{
+  position:fixed;left:12px;right:12px;bottom:calc(66px + var(--safe-b));
+  z-index:40;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:8px;padding:8px 11px;border-radius:16px;
+  background:rgba(31,28,24,.96);color:#fff;
+  box-shadow:0 16px 40px -18px rgba(0,0,0,.55);
+}
+.batch-bar__info{font-size:12.5px;font-weight:550;white-space:nowrap}
+.batch-bar__info b{font-size:14px}
+.batch-bar__actions{display:flex;gap:6px;flex-wrap:wrap}
+.batch-bar .btn{
+  min-height:32px;padding:4px 10px;font-size:12px;border-radius:9px;
+  background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.18);
+}
+.batch-bar .btn--danger{background:rgba(220,70,60,.28);color:#ffd9d5;border-color:rgba(220,70,60,.4)}
+
+/* 撤销条 */
+.undo-bar{
+  position:fixed;left:50%;bottom:calc(68px + var(--safe-b));
+  transform:translateX(-50%);
+  z-index:42;display:flex;align-items:center;gap:12px;
+  max-width:calc(100vw - 24px);
+  padding:8px 10px 8px 16px;border-radius:999px;
+  background:rgba(255,253,249,.97);border:1px solid var(--line);
+  box-shadow:0 14px 34px -18px rgba(0,0,0,.45);
+  font-size:13px;color:var(--ink);
+}
+.undo-bar .btn{min-height:32px;padding:4px 12px;font-size:12.5px;border-radius:999px}
+
+/* 模态 */
+.modal{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center}
+.modal__backdrop{position:absolute;inset:0;background:rgba(20,16,12,.45);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.modal__sheet{
+  position:relative;width:100%;max-width:560px;
+  background:var(--surface);border-radius:20px 20px 0 0;
+  box-shadow:0 -18px 50px -20px rgba(0,0,0,.45);
+  display:flex;flex-direction:column;max-height:86dvh;
+  animation:sheetUp .2s ease both;
+}
+@keyframes sheetUp{from{transform:translateY(16px);opacity:.5}to{transform:none;opacity:1}}
+.modal__head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px 16px 10px;border-bottom:1px solid var(--line);flex-shrink:0;
+}
+.modal__head h3{margin:0;font-size:16px;font-weight:680}
+.modal__close{border:0;background:var(--surface-2);color:var(--ink-2);width:32px;height:32px;border-radius:50%;font-size:18px;line-height:1;cursor:pointer}
+.modal__body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 16px 4px}
+.modal__body .panel{box-shadow:none;margin-bottom:10px;background:var(--surface-2)}
+.modal__foot{
+  display:flex;gap:10px;padding:10px 16px calc(12px + var(--safe-b));
+  border-top:1px solid var(--line);flex-shrink:0;background:var(--surface);
+}
+.modal__foot .btn{flex:1;min-height:42px}
+
 .toast{
   position:fixed;left:50%;bottom:calc(70px + var(--safe-b));
   transform:translate(-50%,10px);
@@ -457,7 +518,6 @@ input[type=range]::-webkit-slider-thumb{
 .toast--error{background:rgba(179,38,30,.96)}
 .toast--success{background:rgba(34,110,72,.96)}
 
-/* 宽屏 */
 @media (min-width:700px){
   .artwork{--k:.9}
   .stage--single .artwork__img{max-height:min(46dvh,520px)}
@@ -466,11 +526,13 @@ input[type=range]::-webkit-slider-thumb{
   .page-head{padding:24px 24px 10px}
   .hang{max-width:760px;margin:0 auto;width:100%}
   .subhead{padding-left:24px;padding-right:24px}
-  .lib-controls{padding-left:24px;padding-right:24px}
+  .lib-controls,.lib-tools{padding-left:24px;padding-right:24px}
+  .batch-bar{left:50%;right:auto;transform:translateX(-50%);width:min(680px,calc(100vw - 48px))}
+  .modal{align-items:center}
+  .modal__sheet{border-radius:20px;max-height:82dvh}
 }
 @media (min-width:1000px){ .artwork{--k:1.05} }
 
-/* 横屏适配 */
 @media (orientation:landscape) and (max-height:620px){
   .tabbar{padding-top:3px;padding-bottom:max(3px,var(--safe-b))}
   .tabbar__btn{flex-direction:row;gap:6px;min-height:36px;font-size:11.5px;padding:3px 0}
@@ -505,6 +567,9 @@ input[type=range]::-webkit-slider-thumb{
   .hang__preview .artwork__img{max-height:24dvh;max-width:80%}
   #view-me .pad{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;padding-bottom:26px}
   #view-me .panel{margin-bottom:0}
+  .batch-bar{bottom:calc(48px + var(--safe-b))}
+  .undo-bar{bottom:calc(50px + var(--safe-b))}
+  .modal__sheet{max-height:92dvh}
 }
 @media (orientation:landscape) and (max-height:420px){
   .stage--single .artwork{--k:.46}
@@ -519,7 +584,6 @@ input[type=range]::-webkit-slider-thumb{
 <div class="app">
   <main class="views">
 
-    <!-- 展厅 -->
     <section class="view view--scene" id="view-scene">
       <div class="scene" id="scene">
         <div class="scene__wall">
@@ -532,7 +596,6 @@ input[type=range]::-webkit-slider-thumb{
       </div>
     </section>
 
-    <!-- 作品库 -->
     <section class="view" id="view-library">
       <header class="page-head">
         <p class="page-head__eyebrow">Library</p>
@@ -547,11 +610,15 @@ input[type=range]::-webkit-slider-thumb{
           <option value="title">按标题</option>
           <option value="date">按拍摄日期</option>
         </select>
+        <select id="libFrameFilter" aria-label="按画框筛选"></select>
+      </div>
+      <div class="lib-tools">
+        <button class="btn btn--small" id="batchToggleBtn" data-action="toggle-batch">批量管理</button>
+        <span class="hint" id="batchHint">可多选后批量套用装裱或删除</span>
       </div>
       <div class="grid" id="libraryGrid"></div>
     </section>
 
-    <!-- 挂画 -->
     <section class="view" id="view-hang">
       <div id="hangHome">
         <header class="page-head">
@@ -560,10 +627,10 @@ input[type=range]::-webkit-slider-thumb{
           <p>上传新照片，或选一张已有作品调整画框、卡纸和展签。</p>
         </header>
         <div class="hang">
-          <div class="hang__upload">
+          <div class="hang__upload" id="hangDrop">
             <div class="hang__upload-icon">＋</div>
             <button class="btn btn--primary" data-action="pick">上传新照片</button>
-            <p class="hint">可一次选多张；自动压缩至 2000px 并生成缩略图，照片只保存在本机 IndexedDB。</p>
+            <p class="hint">可一次选多张、拖入图片，或在电脑上直接粘贴图片；自动压缩至 2000px 并生成缩略图，照片只保存在本机 IndexedDB。</p>
           </div>
           <div id="hangExisting"></div>
         </div>
@@ -582,7 +649,6 @@ input[type=range]::-webkit-slider-thumb{
       </div>
     </section>
 
-    <!-- 我的 -->
     <section class="view" id="view-me">
       <header class="page-head">
         <p class="page-head__eyebrow">Settings</p>
@@ -612,11 +678,12 @@ input[type=range]::-webkit-slider-thumb{
 
         <div class="panel">
           <h2><span class="dot"></span>导出与备份</h2>
-          <button class="btn btn--block" data-action="export-scene">导出当前展厅效果图</button>
+          <p class="hint" id="backupStatus">上次备份：—</p>
+          <button class="btn btn--block" style="margin-top:10px" data-action="export-scene">导出当前展厅效果图</button>
           <button class="btn btn--block" data-action="export-json">导出 JSON 备份</button>
           <button class="btn btn--block" data-action="import-json">导入 JSON（合并）</button>
           <button class="btn btn--block" data-action="import-json-replace">导入 JSON（覆盖）</button>
-          <p class="hint">效果图会跟随当前单幅 / 多幅模式：单幅=这一幅，多幅=整面墙。</p>
+          <p class="hint">效果图跟随当前单幅/多幅模式：单幅=这一幅，多幅=整面墙。删除作品可在 7 秒内撤销。</p>
         </div>
 
         <div class="panel">
@@ -655,6 +722,39 @@ input[type=range]::-webkit-slider-thumb{
       <span>我的</span>
     </button>
   </nav>
+</div>
+
+<!-- 批量操作栏 -->
+<div class="batch-bar" id="batchBar" hidden>
+  <div class="batch-bar__info">已选 <b id="batchCount">0</b> 幅</div>
+  <div class="batch-bar__actions">
+    <button class="btn" id="batchSelectAllBtn" data-action="batch-select-all">全选</button>
+    <button class="btn" id="batchApplyBtn" data-action="batch-apply" disabled>套用装裱</button>
+    <button class="btn btn--danger" id="batchDeleteBtn" data-action="batch-delete" disabled>删除</button>
+    <button class="btn" data-action="toggle-batch">完成</button>
+  </div>
+</div>
+
+<!-- 撤销条 -->
+<div class="undo-bar" id="undoBar" hidden>
+  <span id="undoText">已删除</span>
+  <button class="btn" data-action="undo-delete">撤销</button>
+</div>
+
+<!-- 批量套用装裱 -->
+<div class="modal" id="batchModal" hidden>
+  <div class="modal__backdrop" data-action="close-batch-modal"></div>
+  <div class="modal__sheet" role="dialog" aria-modal="true" aria-label="批量套用装裱">
+    <div class="modal__head">
+      <h3>批量套用装裱</h3>
+      <button class="modal__close" data-action="close-batch-modal" aria-label="关闭">×</button>
+    </div>
+    <div class="modal__body" id="batchModalBody"></div>
+    <div class="modal__foot">
+      <button class="btn" data-action="close-batch-modal">取消</button>
+      <button class="btn btn--primary" data-action="confirm-batch-apply">应用到 <span id="batchApplyCount">0</span> 幅</button>
+    </div>
+  </div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -748,12 +848,28 @@ function fmtBytes(n){
   while(v>=1024&&i<u.length-1){v/=1024;i++;}
   return `${v.toFixed(v<10&&i>0?1:0)} ${u[i]}`;
 }
+function fmtTime(ts){
+  if(!ts) return '—';
+  try{
+    const d=new Date(ts);
+    const p=n=>String(n).padStart(2,'0');
+    return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+  }catch(_){ return '—'; }
+}
 function describeError(e){
   if(!e) return '未知错误';
   if(e.name==='QuotaExceededError') return '本机存储空间不足，请清理作品或浏览器数据';
   if(e.name==='InvalidStateError') return '数据库未就绪，请刷新重试';
   if(e.name==='SecurityError') return '浏览器禁止本地存储（请勿使用隐私模式）';
   return e.message||String(e);
+}
+function cleanWork(w){
+  if(!w) return w;
+  const out=Object.assign({}, w);
+  delete out._imageUrl;
+  delete out._thumbUrl;
+  if(out.frame) out.frame=Object.assign({}, out.frame);
+  return out;
 }
 
 let toastTimer=null;
@@ -774,8 +890,14 @@ function downloadBlob(blob,filename){
 
 const Store={
   works:[], currentId:null, view:'scene', hangMode:'home',
-  libraryQuery:'', librarySort:'newest', _slide:null,
-  settings:{ wall:'snow', light:'warm', spot:0.7, mode:'single', autoPlay:false, autoInterval:5 }
+  libraryQuery:'', librarySort:'newest', libFrameFilter:'all',
+  batchMode:false, selectedIds:new Set(),
+  _slide:null,
+  settings:{
+    wall:'snow', light:'warm', spot:0.7,
+    mode:'single', autoPlay:false, autoInterval:5,
+    lastBackupAt:0
+  }
 };
 let editing=null;
 let importMode='merge';
@@ -783,6 +905,8 @@ let autoTimer=null;
 let deferredPrompt=null;
 let swReg=null;
 let exporting=false;
+let batchDraftFrame=null;
+let lastDeletion=null;
 
 function defaultFrame(){
   return { type:'walnut', borderWidth:18, matWidth:48, matColor:'#f4f1ea', glass:true, shadow:true };
@@ -800,7 +924,7 @@ function isSameFrame(a,b){
     !!a.shadow===!!b.shadow;
 }
 
-/* ---------- PWA Manifest：动态 PNG 图标 ---------- */
+/* ---------- PWA Manifest ---------- */
 function makePngIcon(size){
   const c=document.createElement('canvas');
   c.width=c.height=size;
@@ -1112,7 +1236,7 @@ async function handleFiles(fileList){
         image:p.image,thumb:p.thumb,
         frame:defaultFrame()
       };
-      await DB.put(work);
+      await DB.put(cleanWork(work));
       newIds.push(work.id); ok++;
     }catch(e){
       console.error('[猪蛋画廊] 上传失败',files[i].name,e);
@@ -1169,6 +1293,7 @@ function artworkHTML(w,withLabel,opts={}){
   </figure>`;
 }
 
+/* ---------- 展厅 ---------- */
 function renderSceneToolbar(){
   const bar=$('#sceneToolbar'),badge=$('#sceneBadge');
   if(!bar) return;
@@ -1250,9 +1375,21 @@ function syncAutoPlay(){
 }
 
 /* ---------- 作品库 ---------- */
+function initFrameFilter(){
+  const sel=$('#libFrameFilter');
+  if(!sel||sel.dataset.ready) return;
+  sel.innerHTML=`<option value="all">全部画框</option>`+
+    FRAMES.map(f=>`<option value="${f.key}">${f.name}</option>`).join('');
+  sel.dataset.ready='1';
+}
+
 function getFilteredWorks(){
   const q=Store.libraryQuery.trim().toLowerCase();
   let list=Store.works.filter(w=>{
+    if(Store.libFrameFilter!=='all'){
+      const t=(w.frame&&w.frame.type)||'walnut';
+      if(t!==Store.libFrameFilter) return false;
+    }
     if(!q) return true;
     return [w.title,w.date,w.gear,w.note].some(v=>String(v||'').toLowerCase().includes(q));
   });
@@ -1263,16 +1400,60 @@ function getFilteredWorks(){
   else list.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
   return list;
 }
+
+function toggleSelect(id){
+  if(!id) return;
+  if(Store.selectedIds.has(id)) Store.selectedIds.delete(id);
+  else Store.selectedIds.add(id);
+  renderLibrary();
+}
+
+function toggleBatchMode(){
+  Store.batchMode=!Store.batchMode;
+  if(!Store.batchMode) Store.selectedIds.clear();
+  renderLibrary();
+}
+
+function updateBatchBar(){
+  const bar=$('#batchBar');
+  const show=Store.batchMode && Store.view==='library';
+  if(bar) bar.hidden=!show;
+  const viewLib=$('#view-library');
+  if(viewLib) viewLib.classList.toggle('is-batch', Store.batchMode && Store.view==='library');
+  const toggleBtn=$('#batchToggleBtn');
+  if(toggleBtn) toggleBtn.textContent=Store.batchMode?'完成':'批量管理';
+  const hint=$('#batchHint');
+  if(hint) hint.textContent=Store.batchMode?'点卡片选择作品，底部可批量操作':'可多选后批量套用装裱或删除';
+  if(!show) return;
+  const cnt=Store.selectedIds.size;
+  const c=$('#batchCount'); if(c) c.textContent=String(cnt);
+  const list=getFilteredWorks();
+  const allSel=list.length>0 && list.every(w=>Store.selectedIds.has(w.id));
+  const allBtn=$('#batchSelectAllBtn'); if(allBtn) allBtn.textContent=allSel?'取消全选':'全选';
+  const applyBtn=$('#batchApplyBtn'); if(applyBtn) applyBtn.disabled=cnt===0;
+  const delBtn=$('#batchDeleteBtn'); if(delBtn) delBtn.disabled=cnt===0;
+}
+
 function renderLibrary(){
   const grid=$('#libraryGrid'),count=$('#libraryCount');
   if(!grid) return;
-  const search=$('#libSearch'),sortSel=$('#libSort');
+
+  const validIds=new Set(Store.works.map(w=>w.id));
+  for(const id of Array.from(Store.selectedIds)){
+    if(!validIds.has(id)) Store.selectedIds.delete(id);
+  }
+
+  const search=$('#libSearch'),sortSel=$('#libSort'),frameSel=$('#libFrameFilter');
   if(search&&search.value!==Store.libraryQuery) search.value=Store.libraryQuery;
   if(sortSel&&sortSel.value!==Store.librarySort) sortSel.value=Store.librarySort;
+  if(frameSel&&frameSel.value!==Store.libFrameFilter) frameSel.value=Store.libFrameFilter;
+
   const list=getFilteredWorks();
+  const filtering=Store.libraryQuery.trim()||Store.libFrameFilter!=='all';
   count.textContent=Store.works.length
-    ? `共 ${Store.works.length} 幅${list.length!==Store.works.length?` · 筛选出 ${list.length} 幅`:''} · 点卡片看展，点按钮装裱或删除`
+    ? `共 ${Store.works.length} 幅${filtering?` · 筛选出 ${list.length} 幅`:''}${Store.batchMode?' · 点卡片选择作品':' · 点卡片看展，点按钮装裱或删除'}`
     : '还没有作品，先去挂画页上传一张吧';
+
   if(!Store.works.length){
     grid.innerHTML=`<div class="empty">
       <div class="empty__icon">🗂</div>
@@ -1280,19 +1461,25 @@ function renderLibrary(){
       <p>上传照片后，作品会出现在这里。</p>
       <button class="btn btn--primary" data-action="go-hang">去挂画</button>
     </div>`;
+    updateBatchBar();
     return;
   }
   if(!list.length){
     grid.innerHTML=`<div class="empty">
       <div class="empty__icon">🔍</div>
       <h2>没有匹配的作品</h2>
-      <p>换个关键词，或清除搜索条件。</p>
-      <button class="btn" data-action="clear-search">清除搜索</button>
+      <p>换个关键词，或清除筛选条件。</p>
+      <button class="btn" data-action="clear-search">清除筛选</button>
     </div>`;
+    updateBatchBar();
     return;
   }
-  grid.innerHTML=list.map(w=>`
-    <article class="card" data-open="${esc(w.id)}">
+
+  const isBatch=Store.batchMode;
+  grid.innerHTML=list.map(w=>{
+    const selected=Store.selectedIds.has(w.id);
+    return `<article class="card ${selected?'is-selected':''}" data-open="${esc(w.id)}">
+      ${isBatch?`<span class="card__check ${selected?'is-on':''}">✓</span>`:''}
       <div class="card__thumb"><img src="${w._thumbUrl}" alt="${esc(w.title||'')}" loading="lazy"></div>
       <div class="card__body">
         <div class="card__title">${esc(w.title||'未命名')}</div>
@@ -1302,7 +1489,192 @@ function renderLibrary(){
         <button class="card__btn" data-action="edit" data-id="${esc(w.id)}">装裱</button>
         <button class="card__btn card__btn--danger" data-action="delete" data-id="${esc(w.id)}">删除</button>
       </div>
-    </article>`).join('');
+    </article>`;
+  }).join('');
+  updateBatchBar();
+}
+
+/* ---------- 批量套用装裱 ---------- */
+function openBatchModal(){
+  const cnt=Store.selectedIds.size;
+  if(!cnt){ toast('请先选择作品','error'); return; }
+  const first=Store.works.find(w=>Store.selectedIds.has(w.id));
+  batchDraftFrame=Object.assign(defaultFrame(), first&&first.frame?Object.assign({},first.frame):{});
+  if(!FRAME_MAP[batchDraftFrame.type]) batchDraftFrame.type='walnut';
+  if(batchDraftFrame.matColor==='transparent') batchDraftFrame.matWidth=0;
+  $('#batchApplyCount').textContent=String(cnt);
+  renderBatchModalBody();
+  const modal=$('#batchModal');
+  if(modal) modal.hidden=false;
+}
+
+function renderBatchModalBody(){
+  const box=$('#batchModalBody'); if(!box||!batchDraftFrame) return;
+  const f=batchDraftFrame;
+  const noMat=(f.matColor==='transparent');
+  const shownMw=noMat?0:f.matWidth;
+
+  box.innerHTML=`
+    <div class="panel">
+      <h2><span class="dot"></span>风格预设</h2>
+      <div class="chips">
+        ${PRESETS.map(p=>`<button class="chip ${isSameFrame(p.frame,f)?'is-on':''}" data-batch-preset="${p.key}">${p.name}</button>`).join('')}
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2><span class="dot"></span>画框材质</h2>
+      <div class="swatches">
+        ${FRAMES.map(fr=>`
+          <button class="swatch swatch--${fr.key} ${f.type===fr.key?'is-on':''}" data-batch-frame="${fr.key}" title="${fr.name}">
+            <span class="swatch__name">${fr.name}</span>
+          </button>`).join('')}
+      </div>
+      <label class="field" style="margin-top:12px;margin-bottom:0">
+        <span>边框粗细 <b id="b-v-bw">${f.borderWidth}</b> px</span>
+        <input type="range" id="b-bw" min="0" max="60" step="1" value="${f.borderWidth}" ${f.type==='none'?'disabled':''}>
+      </label>
+    </div>
+
+    <div class="panel">
+      <h2><span class="dot"></span>卡纸</h2>
+      <div class="swatches">
+        ${MAT_COLORS.map(m=>{
+          const bg=m.c==='transparent'?'repeating-linear-gradient(45deg,#fff 0 5px,#eee 5px 10px)':m.c;
+          return `<button class="swatch ${f.matColor===m.c?'is-on':''}" style="background:${bg}" data-batch-mat="${m.c}" title="${m.n}">
+            <span class="swatch__name">${m.n}</span>
+          </button>`;
+        }).join('')}
+      </div>
+      <label class="field" style="margin-top:12px;margin-bottom:0">
+        <span>卡纸边宽 <b id="b-v-mw">${shownMw}</b> px</span>
+        <input type="range" id="b-mw" min="0" max="160" step="2" value="${shownMw}" ${noMat?'disabled':''}>
+      </label>
+    </div>
+
+    <div class="panel">
+      <h2><span class="dot"></span>玻璃与投影</h2>
+      <label class="switch"><span>玻璃反光</span><input type="checkbox" id="b-glass" ${f.glass?'checked':''}></label>
+      <label class="switch"><span>柔和投影</span><input type="checkbox" id="b-shadow" ${f.shadow?'checked':''}></label>
+    </div>
+  `;
+}
+
+function closeBatchModal(){
+  const modal=$('#batchModal'); if(modal) modal.hidden=true;
+  batchDraftFrame=null;
+}
+
+async function confirmBatchApply(){
+  if(!batchDraftFrame) return;
+  const ids=Array.from(Store.selectedIds).filter(id=>Store.works.some(w=>w.id===id));
+  if(!ids.length){ toast('没有选中的作品','error'); return; }
+  let ok=0,fail=0;
+  for(const id of ids){
+    const w=Store.works.find(x=>x.id===id);
+    if(!w) continue;
+    w.frame=Object.assign({},w.frame,batchDraftFrame);
+    if(w.frame.matColor==='transparent') w.frame.matWidth=0;
+    w.updatedAt=Date.now();
+    try{ await DB.put(cleanWork(w)); ok++; }
+    catch(e){ console.warn('[猪蛋画廊] 批量套用失败',id,e); fail++; }
+  }
+  closeBatchModal();
+  Store.batchMode=false;
+  Store.selectedIds.clear();
+  await loadWorks();
+  renderAll();
+  toast(`已套用装裱到 ${ok} 幅${fail?`，${fail} 幅失败`:''}`, ok?'success':'error', 3400);
+}
+
+/* ---------- 删除与撤销 ---------- */
+function showUndo(items,label){
+  if(!items||!items.length) return;
+  if(lastDeletion&&lastDeletion.timer) clearTimeout(lastDeletion.timer);
+  const snap=items.map(w=>cleanWork({ ...w, frame: Object.assign({}, w.frame||defaultFrame()) }));
+  lastDeletion={
+    items:snap,
+    timer:setTimeout(()=>{ lastDeletion=null; const bar=$('#undoBar'); if(bar) bar.hidden=true; },7000)
+  };
+  const text=$('#undoText'); if(text) text.textContent=`已删除 ${label}`;
+  const bar=$('#undoBar'); if(bar) bar.hidden=false;
+}
+
+async function undoDelete(){
+  if(!lastDeletion) return;
+  const items=lastDeletion.items;
+  clearTimeout(lastDeletion.timer);
+  lastDeletion=null;
+  const bar=$('#undoBar'); if(bar) bar.hidden=true;
+
+  let ok=0,fail=0;
+  for(const it of items){
+    try{ await DB.put(it); ok++; }
+    catch(e){ console.warn('[猪蛋画廊] 撤销失败',e); fail++; }
+  }
+  await loadWorks();
+  if(!Store.works.some(w=>w.id===Store.currentId)){
+    Store.currentId=Store.works[0]?Store.works[0].id:null;
+  }
+  renderAll();
+  toast(`已恢复 ${ok} 幅${fail?`，${fail} 幅失败`:''}`, ok?'success':'error', 3200);
+}
+
+async function deleteWork(id){
+  const w=Store.works.find(x=>x.id===id); if(!w) return;
+  if(!confirm(`删除「${w.title||'未命名'}」？删除后 7 秒内可撤销。`)) return;
+
+  const snapshot=cleanWork({ ...w, frame: Object.assign({}, w.frame||defaultFrame()) });
+  try{
+    await DB.remove(id);
+    if(editing&&editing.id===id){editing=null;Store.hangMode='home';}
+    await loadWorks();
+    if(!Store.works.some(x=>x.id===Store.currentId)){
+      Store.currentId=Store.works[0]?Store.works[0].id:null;
+    }
+    renderAll();
+    showUndo([snapshot],`「${w.title||'未命名'}」`);
+  }catch(e){ toast('删除失败：'+describeError(e),'error',4600); }
+}
+
+async function batchDelete(){
+  const ids=Array.from(Store.selectedIds).filter(id=>Store.works.some(w=>w.id===id));
+  if(!ids.length){ toast('请先选择作品','error'); return; }
+  if(!confirm(`删除选中的 ${ids.length} 幅作品？删除后 7 秒内可撤销。`)) return;
+
+  const snapshots=ids.map(id=>{
+    const w=Store.works.find(x=>x.id===id);
+    return w?cleanWork({ ...w, frame: Object.assign({}, w.frame||defaultFrame()) }):null;
+  }).filter(Boolean);
+
+  let ok=0,fail=0;
+  for(const id of ids){
+    try{ await DB.remove(id); ok++; }
+    catch(e){ console.warn('[猪蛋画廊] 批量删除失败',id,e); fail++; }
+  }
+
+  Store.batchMode=false;
+  Store.selectedIds.clear();
+  await loadWorks();
+  if(!Store.works.some(x=>x.id===Store.currentId)){
+    Store.currentId=Store.works[0]?Store.works[0].id:null;
+  }
+  renderAll();
+  if(ok>0) showUndo(snapshots,`${ok} 幅作品`);
+  if(fail) toast(`有 ${fail} 幅删除失败，请检查存储状态`,'error',4200);
+}
+
+async function clearAll(){
+  if(!Store.works.length){ toast('没有作品'); return; }
+  if(!confirm(`确定清空猪蛋画廊全部 ${Store.works.length} 幅作品？此操作不可恢复，建议先导出 JSON 备份。`)) return;
+  try{
+    await DB.clear();
+    Store.currentId=null; editing=null; Store.hangMode='home';
+    Store.batchMode=false; Store.selectedIds.clear();
+    await loadWorks();
+    renderAll();
+    toast('已清空','success');
+  }catch(e){ toast('清空失败：'+describeError(e),'error',4600); }
 }
 
 /* ---------- 挂画 ---------- */
@@ -1488,7 +1860,7 @@ async function saveHang(){
   work.frame=Object.assign({},editing.frame);
   if(work.frame.matColor==='transparent') work.frame.matWidth=0;
   work.updatedAt=Date.now();
-  try{ await DB.put(work); }
+  try{ await DB.put(cleanWork(work)); }
   catch(e){ toast('保存失败：'+describeError(e),'error',4600); return; }
   Store.currentId=work.id;
   Store.settings.mode='single';
@@ -1545,6 +1917,17 @@ function renderMe(){
   if(autoToggle) autoToggle.checked=!!s.autoPlay;
   const spot=$('#spotRange'),spotVal=$('#spotVal');
   if(spot){ spot.value=Math.round(s.spot*100); if(spotVal) spotVal.textContent=Math.round(s.spot*100); }
+
+  const backup=$('#backupStatus');
+  if(backup){
+    if(s.lastBackupAt){
+      backup.textContent=`上次备份：${fmtTime(s.lastBackupAt)} · 当前共 ${Store.works.length} 幅作品`;
+    }else if(Store.works.length){
+      backup.textContent=`尚未备份过 · 当前共 ${Store.works.length} 幅作品，建议导出一次 JSON 备份`;
+    }else{
+      backup.textContent='尚未备份 · 上传作品后建议导出 JSON 备份';
+    }
+  }
   updateNetStatus();
   updateInstallHint();
 }
@@ -1588,38 +1971,17 @@ function setActiveViewUI(name){
 }
 function switchView(name){
   if(name==='hang'){ Store.hangMode='home'; editing=null; }
+  if(name!=='library' && Store.batchMode){
+    Store.batchMode=false;
+    Store.selectedIds.clear();
+    closeBatchModal();
+  }
   setActiveViewUI(name);
   if(name==='scene'){ applySceneSettings(); renderScene(); }
   else if(name==='library'){ renderLibrary(); }
   else if(name==='hang'){ renderHangView(); }
   else if(name==='me'){ renderMe(); updateStorageInfo(); }
-}
-
-/* ---------- 删除与清空 ---------- */
-async function deleteWork(id){
-  const w=Store.works.find(x=>x.id===id); if(!w) return;
-  if(!confirm(`删除「${w.title||'未命名'}」？此操作不可恢复。`)) return;
-  try{
-    await DB.remove(id);
-    if(editing&&editing.id===id){editing=null;Store.hangMode='home';}
-    await loadWorks();
-    if(!Store.works.some(x=>x.id===Store.currentId)){
-      Store.currentId=Store.works[0]?Store.works[0].id:null;
-    }
-    renderAll();
-    toast('已删除','success');
-  }catch(e){ toast('删除失败：'+describeError(e),'error',4600); }
-}
-async function clearAll(){
-  if(!Store.works.length){ toast('没有作品'); return; }
-  if(!confirm(`确定清空猪蛋画廊全部 ${Store.works.length} 幅作品？此操作不可恢复。`)) return;
-  try{
-    await DB.clear();
-    Store.currentId=null; editing=null; Store.hangMode='home';
-    await loadWorks();
-    renderAll();
-    toast('已清空','success');
-  }catch(e){ toast('清空失败：'+describeError(e),'error',4600); }
+  updateBatchBar();
 }
 
 /* ---------- 导出 ---------- */
@@ -1829,7 +2191,7 @@ async function exportBackup(){
         id:w.id,title:w.title||'',date:w.date||'',gear:w.gear||'',note:w.note||'',
         createdAt:w.createdAt||Date.now(),updatedAt:w.updatedAt||Date.now(),
         width:w.width||0,height:w.height||0,
-        frame:w.frame||defaultFrame(),
+        frame:Object.assign({},w.frame||defaultFrame()),
         image:await blobToDataURL(w.image),
         thumb:w.thumb?await blobToDataURL(w.thumb):await blobToDataURL(w.image)
       });
@@ -1838,6 +2200,9 @@ async function exportBackup(){
     const blob=new Blob([JSON.stringify(payload)],{type:'application/json'});
     const stamp=new Date().toISOString().slice(0,10);
     downloadBlob(blob,`zhudan-gallery-backup-${stamp}.json`);
+    Store.settings.lastBackupAt=Date.now();
+    saveSettings();
+    renderMe();
     toast(`已导出 ${out.length} 幅作品`,'success',3200);
   }catch(e){
     console.error('[猪蛋画廊] 备份失败',e);
@@ -1877,7 +2242,7 @@ async function importBackup(file){
         image:dataURLToBlob(item.image),
         thumb:item.thumb?dataURLToBlob(item.thumb):dataURLToBlob(item.image)
       };
-      await DB.put(work); ok++;
+      await DB.put(cleanWork(work)); ok++;
     }catch(e){
       console.warn('[猪蛋画廊] 导入条目失败',e); skip++;
     }
@@ -1885,6 +2250,7 @@ async function importBackup(file){
   await loadWorks();
   Store.currentId=Store.works[0]?Store.works[0].id:null;
   editing=null; Store.hangMode='home';
+  Store.batchMode=false; Store.selectedIds.clear();
   renderAll();
   toast(`导入完成：成功 ${ok} 张${skip?`，跳过 ${skip} 张`:''}`,ok?'success':'error',4200);
 }
@@ -1900,7 +2266,25 @@ async function handleAction(action,el){
     case 'save-hang': saveHang(); break;
     case 'delete': deleteWork(el.dataset.id); break;
     case 'edit': goHangEdit(el.dataset.id); break;
-    case 'clear-search': Store.libraryQuery=''; renderLibrary(); break;
+    case 'clear-search':
+      Store.libraryQuery='';
+      Store.libFrameFilter='all';
+      renderLibrary();
+      break;
+    case 'toggle-batch': toggleBatchMode(); break;
+    case 'batch-select-all': {
+      const list=getFilteredWorks();
+      const allSel=list.length>0&&list.every(w=>Store.selectedIds.has(w.id));
+      if(allSel) list.forEach(w=>Store.selectedIds.delete(w.id));
+      else list.forEach(w=>Store.selectedIds.add(w.id));
+      renderLibrary();
+      break;
+    }
+    case 'batch-apply': openBatchModal(); break;
+    case 'batch-delete': batchDelete(); break;
+    case 'undo-delete': undoDelete(); break;
+    case 'close-batch-modal': closeBatchModal(); break;
+    case 'confirm-batch-apply': confirmBatchApply(); break;
     case 'toggle-autoplay':
       Store.settings.autoPlay=!Store.settings.autoPlay;
       saveSettings(); renderSceneToolbar(); renderMe(); syncAutoPlay();
@@ -1948,6 +2332,43 @@ function bindEvents(){
     const actionEl=e.target.closest('[data-action]');
     if(actionEl){ handleAction(actionEl.dataset.action,actionEl); return; }
 
+    // 批量装裱模态里的选项
+    if(batchDraftFrame && !$('#batchModal').hidden){
+      const pEl=e.target.closest('[data-batch-preset]');
+      if(pEl){
+        const p=PRESETS.find(x=>x.key===pEl.dataset.batchPreset);
+        if(p){ batchDraftFrame=Object.assign({},p.frame); renderBatchModalBody(); }
+        return;
+      }
+      const fEl=e.target.closest('[data-batch-frame]');
+      if(fEl){
+        const key=fEl.dataset.batchFrame;
+        batchDraftFrame.type=key;
+        batchDraftFrame.borderWidth=FRAME_MAP[key]?FRAME_MAP[key].bw:18;
+        renderBatchModalBody();
+        return;
+      }
+      const mEl=e.target.closest('[data-batch-mat]');
+      if(mEl){
+        const c=mEl.dataset.batchMat;
+        batchDraftFrame.matColor=c;
+        if(c==='transparent') batchDraftFrame.matWidth=0;
+        else if(batchDraftFrame.matWidth===0) batchDraftFrame.matWidth=48;
+        renderBatchModalBody();
+        return;
+      }
+    }
+
+    // 批量模式下点卡片：选择，不跳展厅
+    if(Store.batchMode && Store.view==='library'){
+      const cardEl=e.target.closest('[data-open]');
+      if(cardEl){
+        e.preventDefault();
+        toggleSelect(cardEl.dataset.open);
+        return;
+      }
+    }
+
     const sceneModeEl=e.target.closest('[data-scene-mode]');
     if(sceneModeEl){
       Store.settings.mode=sceneModeEl.dataset.sceneMode;
@@ -1975,11 +2396,8 @@ function bindEvents(){
       if(matEl){
         const c=matEl.dataset.mat;
         editing.frame.matColor=c;
-        if(c==='transparent'){
-          editing.frame.matWidth=0;
-        }else if(editing.frame.matWidth===0){
-          editing.frame.matWidth=48;
-        }
+        if(c==='transparent') editing.frame.matWidth=0;
+        else if(editing.frame.matWidth===0) editing.frame.matWidth=48;
         syncHangForm(); return;
       }
     }
@@ -2015,6 +2433,8 @@ function bindEvents(){
   if(libSearch) libSearch.addEventListener('input',()=>{ Store.libraryQuery=libSearch.value; renderLibrary(); });
   const libSort=$('#libSort');
   if(libSort) libSort.addEventListener('change',()=>{ Store.librarySort=libSort.value; renderLibrary(); });
+  const libFrame=$('#libFrameFilter');
+  if(libFrame) libFrame.addEventListener('change',()=>{ Store.libFrameFilter=libFrame.value; renderLibrary(); });
 
   $('#hangEditor').addEventListener('input',e=>{
     if(!editing) return;
@@ -2035,6 +2455,29 @@ function bindEvents(){
       case 'f-shadow': editing.frame.shadow=t.checked; syncHangPreview(); break;
     }
   });
+
+  // 批量模态里的滑块与开关
+  const bmBody=$('#batchModalBody');
+  if(bmBody){
+    bmBody.addEventListener('input',e=>{
+      if(!batchDraftFrame) return;
+      const t=e.target;
+      if(t.id==='b-bw'){
+        batchDraftFrame.borderWidth=Number(t.value);
+        const v=$('#b-v-bw'); if(v) v.textContent=t.value;
+      }else if(t.id==='b-mw'){
+        if(batchDraftFrame.matColor==='transparent') return;
+        batchDraftFrame.matWidth=Number(t.value);
+        const v=$('#b-v-mw'); if(v) v.textContent=t.value;
+      }
+    });
+    bmBody.addEventListener('change',e=>{
+      if(!batchDraftFrame) return;
+      const t=e.target;
+      if(t.id==='b-glass') batchDraftFrame.glass=t.checked;
+      else if(t.id==='b-shadow') batchDraftFrame.shadow=t.checked;
+    });
+  }
 
   const autoToggle=$('#autoPlayToggle');
   if(autoToggle){
@@ -2069,10 +2512,48 @@ function bindEvents(){
   stage.addEventListener('pointercancel',()=>{ touchStart=null; });
 
   document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){
+      if(!$('#batchModal').hidden){ closeBatchModal(); return; }
+    }
     if(Store.view!=='scene'||Store.settings.mode!=='single') return;
     if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
     if(e.key==='ArrowLeft'){ e.preventDefault(); step(-1); }
     if(e.key==='ArrowRight'){ e.preventDefault(); step(1); }
+  });
+
+  // 拖拽上传
+  const dropZone=$('#hangDrop');
+  if(dropZone){
+    ['dragenter','dragover'].forEach(ev=>{
+      dropZone.addEventListener(ev,e=>{ e.preventDefault(); dropZone.classList.add('is-drag'); });
+    });
+    ['dragleave','drop'].forEach(ev=>{
+      dropZone.addEventListener(ev,e=>{ e.preventDefault(); dropZone.classList.remove('is-drag'); });
+    });
+    dropZone.addEventListener('drop',e=>{
+      const files=e.dataTransfer&&e.dataTransfer.files;
+      if(files&&files.length) handleFiles(files);
+    });
+  }
+
+  // 剪贴板粘贴图片
+  document.addEventListener('paste',e=>{
+    const t=e.target;
+    if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable)) return;
+    const items=e.clipboardData&&e.clipboardData.items;
+    if(!items) return;
+    const files=[];
+    for(const it of items){
+      if(it.kind==='file'&&it.type.startsWith('image/')){
+        const f=it.getAsFile();
+        if(f) files.push(f);
+      }
+    }
+    if(files.length){
+      e.preventDefault();
+      toast('检测到剪贴板图片，开始上传…','info',1600);
+      handleFiles(files);
+    }
   });
 
   window.addEventListener('online',()=>{ updateNetStatus(); toast('网络已恢复','info'); });
@@ -2112,6 +2593,7 @@ function registerSW(){
 async function boot(){
   setupManifest();
   loadSettings();
+  initFrameFilter();
   registerSW();
   try{ await DB.open(); }
   catch(e){
