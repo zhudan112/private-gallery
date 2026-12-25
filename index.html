@@ -50,6 +50,7 @@ img{max-width:100%}
 .view.is-active{display:block}
 .view--scene{padding-bottom:0;overflow:hidden}
 .view--scene.is-active{display:flex;flex-direction:column;overflow:hidden}
+.view.is-edit{overflow:hidden;padding-bottom:0}
 
 .page-head{padding:18px 16px 10px}
 .page-head__eyebrow{
@@ -275,7 +276,7 @@ img{max-width:100%}
 }
 .card__btn--danger{color:var(--danger);border-color:rgba(179,38,30,.2);background:rgba(179,38,30,.05)}
 
-/* 挂画 */
+/* 挂画一级 */
 .hang{padding:0 16px 80px;display:flex;flex-direction:column;gap:12px}
 .hang__upload{
   background:var(--surface);border:1px dashed var(--line-strong);
@@ -310,11 +311,15 @@ img{max-width:100%}
   background:var(--accent);color:#fff;
 }
 
+/* 挂画二级：固定预览 + 标签控制 */
+#hangEdit{
+  display:flex;flex-direction:column;height:100%;min-height:0;
+}
 .subhead{
-  position:sticky;top:0;z-index:8;
+  position:relative;z-index:8;flex-shrink:0;
   display:flex;align-items:center;gap:10px;
   padding:9px 16px;
-  background:rgba(246,244,239,.94);
+  background:rgba(246,244,239,.96);
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
   border-bottom:1px solid var(--line);
 }
@@ -330,17 +335,53 @@ img{max-width:100%}
 }
 .subhead__save{flex-shrink:0}
 
-.hang-editor{display:flex;flex-direction:column;gap:12px;padding:12px 16px 90px}
-.hang-editor__preview{display:flex;flex-direction:column;gap:12px}
-.hang-editor__controls{display:flex;flex-direction:column;gap:12px}
-.hang__preview{
-  background:linear-gradient(180deg,#f3f0e9,#eae6dc);
-  border-radius:var(--radius);padding:18px 12px;
-  display:flex;align-items:center;justify-content:center;min-height:190px;
-  border:1px solid var(--line);overflow:hidden;
+.hang-editor{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.hang-editor__stage{
+  flex-shrink:0;
+  padding:12px 16px 10px;
+  background:
+    radial-gradient(80% 60% at 50% 0%, rgba(255,255,255,.65), transparent 70%),
+    linear-gradient(180deg,#f4f1ea,#eae6dc);
+  border-bottom:1px solid var(--line);
 }
-.hang__preview .artwork{--k:.44}
-.hang__preview .artwork__img{max-width:min(62vw,310px);max-height:30dvh}
+.hang__preview{
+  height:min(30dvh,250px);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;border-radius:14px;
+  background:rgba(255,253,249,.45);
+  border:1px solid var(--line);
+  box-shadow:inset 0 0 30px rgba(0,0,0,.04);
+}
+.hang__preview .artwork{--k:.42;gap:6px}
+.hang__preview .artwork__img{
+  max-width:min(56vw,260px);
+  max-height:min(19dvh,165px);
+}
+.hang-preview-caption{
+  margin-top:6px;text-align:center;font-size:11.5px;color:var(--ink-2);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+
+.hang-editor__panel{flex:1;min-height:0;display:flex;flex-direction:column}
+.hang-tabs{
+  flex-shrink:0;display:flex;gap:4px;padding:8px 16px;
+  background:rgba(255,253,249,.9);
+  border-bottom:1px solid var(--line);
+}
+.hang-tab{
+  flex:1;border:1px solid transparent;background:var(--surface-2);color:var(--ink-2);
+  padding:8px 4px;border-radius:11px;font-size:12.5px;font-weight:600;cursor:pointer;
+  transition:all .16s;text-align:center;
+}
+.hang-tab.is-on{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 6px 16px -10px rgba(61,42,28,.6)}
+
+.hang-panel-scroll{
+  flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:12px 16px 34px;
+  display:flex;flex-direction:column;gap:12px;
+}
+.hang-panel-scroll .panel{margin-bottom:0}
+.hang-tab-note{font-size:12px;color:var(--ink-3);line-height:1.6;margin:0 2px}
 
 .pad{padding:0 16px 80px}
 .panel{
@@ -467,7 +508,6 @@ input[type=range]::-webkit-slider-thumb{
 }
 .batch-bar .btn--danger{background:rgba(220,70,60,.28);color:#ffd9d5;border-color:rgba(220,70,60,.4)}
 
-/* 撤销条 */
 .undo-bar{
   position:fixed;left:50%;bottom:calc(68px + var(--safe-b));
   transform:translateX(-50%);
@@ -480,7 +520,6 @@ input[type=range]::-webkit-slider-thumb{
 }
 .undo-bar .btn{min-height:32px;padding:4px 12px;font-size:12.5px;border-radius:999px}
 
-/* 模态 */
 .modal{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center}
 .modal__backdrop{position:absolute;inset:0;background:rgba(20,16,12,.45);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
 .modal__sheet{
@@ -522,7 +561,7 @@ input[type=range]::-webkit-slider-thumb{
   .artwork{--k:.9}
   .stage--single .artwork__img{max-height:min(46dvh,520px)}
   .grid,.stage--grid{grid-template-columns:repeat(auto-fill,minmax(164px,1fr));gap:16px;padding-left:24px;padding-right:24px}
-  .pad,.hang,.hang-editor{padding-left:24px;padding-right:24px}
+  .pad,.hang{padding-left:24px;padding-right:24px}
   .page-head{padding:24px 24px 10px}
   .hang{max-width:760px;margin:0 auto;width:100%}
   .subhead{padding-left:24px;padding-right:24px}
@@ -530,9 +569,13 @@ input[type=range]::-webkit-slider-thumb{
   .batch-bar{left:50%;right:auto;transform:translateX(-50%);width:min(680px,calc(100vw - 48px))}
   .modal{align-items:center}
   .modal__sheet{border-radius:20px;max-height:82dvh}
+  .hang-editor__stage{padding:14px 24px 12px}
+  .hang__preview{height:min(32dvh,280px)}
+  .hang-tabs,.hang-panel-scroll{padding-left:24px;padding-right:24px}
 }
 @media (min-width:1000px){ .artwork{--k:1.05} }
 
+/* 横屏：左预览右控制 */
 @media (orientation:landscape) and (max-height:620px){
   .tabbar{padding-top:3px;padding-bottom:max(3px,var(--safe-b))}
   .tabbar__btn{flex-direction:row;gap:6px;min-height:36px;font-size:11.5px;padding:3px 0}
@@ -557,14 +600,26 @@ input[type=range]::-webkit-slider-thumb{
   .stage__nav button{font-size:18px}
   .grid{grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:10px;padding:2px 16px 70px}
   .subhead{padding:6px 16px}
-  .hang-editor{
-    display:grid;grid-template-columns:minmax(280px,42%) 1fr;
-    gap:14px;align-items:start;padding-top:10px;padding-bottom:24px;
+
+  .hang-editor{flex-direction:row;gap:0}
+  .hang-editor__stage{
+    width:42%;flex-shrink:0;display:flex;flex-direction:column;justify-content:center;
+    padding:10px 12px;border-bottom:0;border-right:1px solid var(--line);
+    background:
+      radial-gradient(80% 60% at 50% 0%, rgba(255,255,255,.65), transparent 70%),
+      linear-gradient(180deg,#f4f1ea,#eae6dc);
   }
-  .hang-editor__preview{position:sticky;top:52px}
-  .hang__preview{min-height:140px;padding:10px}
+  .hang__preview{flex:1;height:auto;min-height:0}
   .hang__preview .artwork{--k:.34}
-  .hang__preview .artwork__img{max-height:24dvh;max-width:80%}
+  .hang__preview .artwork__img{max-height:min(34dvh,210px);max-width:80%}
+  .hang-preview-caption{margin-top:4px;font-size:11px}
+
+  .hang-editor__panel{min-width:0}
+  .hang-tabs{padding:6px 12px}
+  .hang-tab{padding:6px 4px;font-size:12px}
+  .hang-panel-scroll{padding:10px 12px 20px;gap:10px}
+  .hang-panel-scroll .panel{padding:12px}
+
   #view-me .pad{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;padding-bottom:26px}
   #view-me .panel{margin-bottom:0}
   .batch-bar{bottom:calc(48px + var(--safe-b))}
@@ -575,7 +630,8 @@ input[type=range]::-webkit-slider-thumb{
   .stage--single .artwork{--k:.46}
   .stage--single .artwork__img{max-height:min(42dvh,220px)}
   .stage--grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
-  .hang-editor{grid-template-columns:minmax(240px,40%) 1fr}
+  .hang-editor__stage{width:38%}
+  .hang__preview .artwork__img{max-height:min(28dvh,160px)}
 }
 </style>
 </head>
@@ -724,7 +780,6 @@ input[type=range]::-webkit-slider-thumb{
   </nav>
 </div>
 
-<!-- 批量操作栏 -->
 <div class="batch-bar" id="batchBar" hidden>
   <div class="batch-bar__info">已选 <b id="batchCount">0</b> 幅</div>
   <div class="batch-bar__actions">
@@ -735,13 +790,11 @@ input[type=range]::-webkit-slider-thumb{
   </div>
 </div>
 
-<!-- 撤销条 -->
 <div class="undo-bar" id="undoBar" hidden>
   <span id="undoText">已删除</span>
   <button class="btn" data-action="undo-delete">撤销</button>
 </div>
 
-<!-- 批量套用装裱 -->
 <div class="modal" id="batchModal" hidden>
   <div class="modal__backdrop" data-action="close-batch-modal"></div>
   <div class="modal__sheet" role="dialog" aria-modal="true" aria-label="批量套用装裱">
@@ -890,6 +943,7 @@ function downloadBlob(blob,filename){
 
 const Store={
   works:[], currentId:null, view:'scene', hangMode:'home',
+  hangTab:'frame',
   libraryQuery:'', librarySort:'newest', libFrameFilter:'all',
   batchMode:false, selectedIds:new Set(),
   _slide:null,
@@ -924,7 +978,7 @@ function isSameFrame(a,b){
     !!a.shadow===!!b.shadow;
 }
 
-/* ---------- PWA Manifest ---------- */
+/* PWA Manifest */
 function makePngIcon(size){
   const c=document.createElement('canvas');
   c.width=c.height=size;
@@ -976,7 +1030,7 @@ function setupManifest(){
   }catch(e){ console.warn('[猪蛋画廊] manifest 配置失败',e); }
 }
 
-/* ---------- IndexedDB ---------- */
+/* IndexedDB */
 const DB={
   db:null,
   open(){
@@ -1030,7 +1084,7 @@ const DB={
   }
 };
 
-/* ---------- EXIF ---------- */
+/* EXIF */
 function readExif(file){
   return new Promise(resolve=>{
     if(!file) return resolve(null);
@@ -1134,7 +1188,7 @@ function parseTiff(dv,tiff){
   return {date,gear};
 }
 
-/* ---------- 图片处理 ---------- */
+/* 图片处理 */
 async function renderToCanvas(src,maxEdge,quality){
   const w0=src.width||src.naturalWidth,h0=src.height||src.naturalHeight;
   if(!w0||!h0) throw new Error('图片尺寸异常');
@@ -1175,7 +1229,7 @@ async function processImage(file){
   }
 }
 
-/* ---------- 设置与加载 ---------- */
+/* 设置与加载 */
 function loadSettings(){
   try{
     const raw=localStorage.getItem(SETTINGS_KEY);
@@ -1214,7 +1268,7 @@ async function loadWorks(){
   if(broken) toast(`有 ${broken} 条作品数据不完整，已跳过`,'error',5000);
 }
 
-/* ---------- 上传 ---------- */
+/* 上传 */
 async function handleFiles(fileList){
   const files=Array.from(fileList).filter(f=>f.type.startsWith('image/'));
   if(!files.length){ toast('请选择图片文件','error'); return; }
@@ -1254,12 +1308,16 @@ async function handleFiles(fileList){
   }else renderAll();
 }
 
-/* ---------- 画框辅助 ---------- */
+/* 画框辅助 */
 function frameClass(type){
   return 'frame--'+(FRAME_MAP[type]?type:'walnut');
 }
 function frameName(type){
   return (FRAME_MAP[type]&&FRAME_MAP[type].name)||'胡桃木';
+}
+function matName(color){
+  const m=MAT_COLORS.find(x=>x.c===color);
+  return m?m.n:'象牙';
 }
 
 function artworkHTML(w,withLabel,opts={}){
@@ -1293,7 +1351,7 @@ function artworkHTML(w,withLabel,opts={}){
   </figure>`;
 }
 
-/* ---------- 展厅 ---------- */
+/* 展厅 */
 function renderSceneToolbar(){
   const bar=$('#sceneToolbar'),badge=$('#sceneBadge');
   if(!bar) return;
@@ -1374,7 +1432,7 @@ function syncAutoPlay(){
   autoTimer=setInterval(()=>step(1,true),ms);
 }
 
-/* ---------- 作品库 ---------- */
+/* 作品库 */
 function initFrameFilter(){
   const sel=$('#libFrameFilter');
   if(!sel||sel.dataset.ready) return;
@@ -1494,7 +1552,7 @@ function renderLibrary(){
   updateBatchBar();
 }
 
-/* ---------- 批量套用装裱 ---------- */
+/* 批量套用装裱 */
 function openBatchModal(){
   const cnt=Store.selectedIds.size;
   if(!cnt){ toast('请先选择作品','error'); return; }
@@ -1587,7 +1645,7 @@ async function confirmBatchApply(){
   toast(`已套用装裱到 ${ok} 幅${fail?`，${fail} 幅失败`:''}`, ok?'success':'error', 3400);
 }
 
-/* ---------- 删除与撤销 ---------- */
+/* 删除与撤销 */
 function showUndo(items,label){
   if(!items||!items.length) return;
   if(lastDeletion&&lastDeletion.timer) clearTimeout(lastDeletion.timer);
@@ -1677,7 +1735,7 @@ async function clearAll(){
   }catch(e){ toast('清空失败：'+describeError(e),'error',4600); }
 }
 
-/* ---------- 挂画 ---------- */
+/* 挂画一级 */
 function renderHangHome(){
   const box=$('#hangExisting'); if(!box) return;
   if(!Store.works.length){
@@ -1707,6 +1765,7 @@ function renderHangHome(){
   `;
 }
 
+/* 挂画二级：固定预览 + 标签面板 */
 function resetEditing(){
   const w=currentWork();
   if(!w){ editing=null; return; }
@@ -1716,6 +1775,107 @@ function resetEditing(){
     title:w.title||'', date:w.date||'', gear:w.gear||'', note:w.note||'',
     frame:Object.assign(defaultFrame(),w.frame||{})
   };
+  Store.hangTab='frame';
+}
+
+function renderHangTabs(){
+  const tabs=[
+    { key:'frame', label:'画框' },
+    { key:'mat', label:'卡纸' },
+    { key:'effects', label:'光影' },
+    { key:'label', label:'展签' }
+  ];
+  return `<div class="hang-tabs" role="tablist">
+    ${tabs.map(t=>`<button class="hang-tab ${Store.hangTab===t.key?'is-on':''}" data-hang-tab="${t.key}" role="tab" aria-selected="${Store.hangTab===t.key}">${t.label}</button>`).join('')}
+  </div>`;
+}
+
+function renderHangPanel(){
+  const box=$('#hangPanelScroll');
+  if(!box||!editing) return;
+  const w=Store.works.find(x=>x.id===editing.id)||currentWork();
+  if(!w) return;
+  const f=editing.frame;
+  const noMat=(f.matColor==='transparent');
+  const shownMatW=noMat?0:f.matWidth;
+
+  if(Store.hangTab==='frame'){
+    box.innerHTML=`
+      <div class="panel">
+        <h2><span class="dot"></span>风格预设</h2>
+        <div class="chips">
+          ${PRESETS.map(p=>`<button class="chip ${isSameFrame(p.frame,f)?'is-on':''}" data-preset="${p.key}">${p.name}</button>`).join('')}
+        </div>
+      </div>
+      <div class="panel">
+        <h2><span class="dot"></span>画框材质 <span style="font-weight:500;color:var(--ink-3)">${FRAMES.length} 种</span></h2>
+        <div class="swatches">
+          ${FRAMES.map(fr=>`
+            <button class="swatch swatch--${fr.key} ${f.type===fr.key?'is-on':''}" data-frame="${fr.key}" title="${fr.name}">
+              <span class="swatch__name">${fr.name}</span>
+            </button>`).join('')}
+        </div>
+        <label class="field" style="margin-top:14px;margin-bottom:0">
+          <span>边框粗细 <b id="v-bw">${f.borderWidth}</b> px</span>
+          <input type="range" id="f-bw" min="0" max="60" step="1" value="${f.borderWidth}" ${f.type==='none'?'disabled':''}>
+        </label>
+      </div>
+      <p class="hang-tab-note">切换画框、预设或拖动滑块，上方预览会实时变化。</p>
+    `;
+  }else if(Store.hangTab==='mat'){
+    box.innerHTML=`
+      <div class="panel">
+        <h2><span class="dot"></span>卡纸颜色 <span style="font-weight:500;color:var(--ink-3)">${MAT_COLORS.length} 种</span></h2>
+        <div class="swatches">
+          ${MAT_COLORS.map(m=>{
+            const bg=m.c==='transparent'?'repeating-linear-gradient(45deg,#fff 0 5px,#eee 5px 10px)':m.c;
+            return `<button class="swatch ${f.matColor===m.c?'is-on':''}" style="background:${bg}" data-mat="${m.c}" title="${m.n}">
+              <span class="swatch__name">${m.n}</span>
+            </button>`;
+          }).join('')}
+        </div>
+        <label class="field" style="margin-top:14px;margin-bottom:0">
+          <span>卡纸边宽 <b id="v-mw">${shownMatW}</b> px</span>
+          <input type="range" id="f-mw" min="0" max="160" step="2" value="${shownMatW}" ${noMat?'disabled':''}>
+        </label>
+      </div>
+      <p class="hang-tab-note">选择“无卡纸”时会自动收起卡纸边宽；上方预览实时更新。</p>
+    `;
+  }else if(Store.hangTab==='effects'){
+    box.innerHTML=`
+      <div class="panel">
+        <h2><span class="dot"></span>玻璃与投影</h2>
+        <label class="switch"><span>玻璃反光</span><input type="checkbox" id="f-glass" ${f.glass?'checked':''}></label>
+        <label class="switch"><span>柔和投影</span><input type="checkbox" id="f-shadow" ${f.shadow?'checked':''}></label>
+      </div>
+      <p class="hang-tab-note">玻璃反光会给画面叠加一层斜向高光，投影让画框在墙面更有厚度感。</p>
+    `;
+  }else{
+    const exifHint=w.exifDetected
+      ? `<p class="hint"><span class="badge">已读取 EXIF</span> 拍摄日期与器材已自动填入，可手动修改。</p>`
+      : '';
+    box.innerHTML=`
+      <div class="panel">
+        <h2><span class="dot"></span>展签信息</h2>
+        ${exifHint}
+        <label class="field"><span>标题</span><input type="text" id="f-title" value="${esc(editing.title)}" placeholder="例如：午后的窗"></label>
+        <label class="field"><span>拍摄日期</span><input type="text" id="f-date" value="${esc(editing.date)}" placeholder="2024-05-12"></label>
+        <label class="field"><span>器材 / 镜头</span><input type="text" id="f-gear" value="${esc(editing.gear)}" placeholder="Sony A7M4 · 35mm f/1.4"></label>
+        <label class="field" style="margin-bottom:0"><span>配文</span><textarea id="f-note" placeholder="写一段当时的想法…">${esc(editing.note)}</textarea></label>
+      </div>
+      <button class="btn btn--primary btn--block" data-action="save-hang">保存并挂到墙上</button>
+      <p class="hang-tab-note" style="text-align:center">保存后会切到展厅单幅模式，展示这幅作品。</p>
+    `;
+  }
+}
+
+function updateHangPreviewCaption(){
+  const cap=$('#hangPreviewCaption');
+  if(!cap||!editing) return;
+  const f=editing.frame;
+  const mw=(f.matColor==='transparent')?0:f.matWidth;
+  const matPart=(f.matColor==='transparent')?'无卡纸':`${matName(f.matColor)} ${mw}px`;
+  cap.textContent=`${frameName(f.type)} · 边框 ${f.borderWidth}px · ${matPart}`;
 }
 
 function renderHangEditor(){
@@ -1728,84 +1888,31 @@ function renderHangEditor(){
   const sub=$('#hangEditSub');
   if(sub) sub.textContent=`正在编辑：${editing.title||'未命名'}`;
   const f=editing.frame;
-  const noMat=(f.matColor==='transparent');
-  const shownMatW=noMat?0:f.matWidth;
-  const exifHint=w.exifDetected
-    ? `<p class="hint"><span class="badge">已读取 EXIF</span> 拍摄日期与器材已自动填入，可手动修改。</p>`
-    : '';
 
   box.innerHTML=`
     <div class="hang-editor">
-      <div class="hang-editor__preview">
+      <div class="hang-editor__stage">
         <div class="hang__preview" id="hangPreview">
           ${artworkHTML(Object.assign({},w,{frame:f,title:editing.title}),false)}
         </div>
-        <div class="panel">
-          <h2><span class="dot"></span>风格预设</h2>
-          <div class="chips">
-            ${PRESETS.map(p=>`<button class="chip ${isSameFrame(p.frame,f)?'is-on':''}" data-preset="${p.key}">${p.name}</button>`).join('')}
-          </div>
-        </div>
+        <div class="hang-preview-caption" id="hangPreviewCaption"></div>
       </div>
-
-      <div class="hang-editor__controls">
-        <div class="panel">
-          <h2><span class="dot"></span>画框 <span style="font-weight:500;color:var(--ink-3)">${FRAMES.length} 种</span></h2>
-          <div class="swatches">
-            ${FRAMES.map(fr=>`
-              <button class="swatch swatch--${fr.key} ${f.type===fr.key?'is-on':''}" data-frame="${fr.key}" title="${fr.name}">
-                <span class="swatch__name">${fr.name}</span>
-              </button>`).join('')}
-          </div>
-          <label class="field" style="margin-top:14px">
-            <span>边框粗细 <b id="v-bw">${f.borderWidth}</b> px</span>
-            <input type="range" id="f-bw" min="0" max="60" step="1" value="${f.borderWidth}">
-          </label>
-          <label class="field" style="margin-bottom:0">
-            <span>卡纸边宽 <b id="v-mw">${shownMatW}</b> px</span>
-            <input type="range" id="f-mw" min="0" max="160" step="2" value="${shownMatW}" ${noMat?'disabled':''}>
-          </label>
-        </div>
-
-        <div class="panel">
-          <h2><span class="dot"></span>卡纸颜色 <span style="font-weight:500;color:var(--ink-3)">${MAT_COLORS.length} 种</span></h2>
-          <div class="swatches">
-            ${MAT_COLORS.map(m=>{
-              const bg=m.c==='transparent'?'repeating-linear-gradient(45deg,#fff 0 5px,#eee 5px 10px)':m.c;
-              return `<button class="swatch ${f.matColor===m.c?'is-on':''}" style="background:${bg}" data-mat="${m.c}" title="${m.n}">
-                <span class="swatch__name">${m.n}</span>
-              </button>`;
-            }).join('')}
-          </div>
-        </div>
-
-        <div class="panel">
-          <h2><span class="dot"></span>玻璃与投影</h2>
-          <label class="switch"><span>玻璃反光</span><input type="checkbox" id="f-glass" ${f.glass?'checked':''}></label>
-          <label class="switch"><span>柔和投影</span><input type="checkbox" id="f-shadow" ${f.shadow?'checked':''}></label>
-        </div>
-
-        <div class="panel">
-          <h2><span class="dot"></span>展签信息</h2>
-          ${exifHint}
-          <label class="field"><span>标题</span><input type="text" id="f-title" value="${esc(editing.title)}" placeholder="例如：午后的窗"></label>
-          <label class="field"><span>拍摄日期</span><input type="text" id="f-date" value="${esc(editing.date)}" placeholder="2024-05-12"></label>
-          <label class="field"><span>器材 / 镜头</span><input type="text" id="f-gear" value="${esc(editing.gear)}" placeholder="Sony A7M4 · 35mm f/1.4"></label>
-          <label class="field" style="margin-bottom:0"><span>配文</span><textarea id="f-note" placeholder="写一段当时的想法…">${esc(editing.note)}</textarea></label>
-        </div>
-
-        <button class="btn btn--primary btn--block" data-action="save-hang">保存并挂到墙上</button>
-        <p class="hint" style="text-align:center;margin-top:0">保存后会切到展厅单幅模式，展示这幅作品。</p>
+      <div class="hang-editor__panel">
+        ${renderHangTabs()}
+        <div class="hang-panel-scroll" id="hangPanelScroll"></div>
       </div>
     </div>
   `;
+  renderHangPanel();
+  updateHangPreviewCaption();
 }
 
 function renderHangView(){
-  const home=$('#hangHome'),edit=$('#hangEdit');
+  const home=$('#hangHome'),edit=$('#hangEdit'),viewHang=$('#view-hang');
   if(!home||!edit) return;
   const isEdit=Store.hangMode==='edit'&&!!currentWork();
   home.hidden=isEdit; edit.hidden=!isEdit;
+  if(viewHang) viewHang.classList.toggle('is-edit',isEdit);
   if(isEdit) renderHangEditor();
   else { editing=null; renderHangHome(); }
 }
@@ -1826,7 +1933,9 @@ function syncHangPreview(){
   if(mini) mini.textContent=editing.title.trim()||'未命名';
   const sub=$('#hangEditSub');
   if(sub) sub.textContent=`正在编辑：${editing.title.trim()||'未命名'}`;
+  updateHangPreviewCaption();
 }
+
 function syncHangForm(){
   if(!editing) return;
   const f=editing.frame;
@@ -1875,12 +1984,12 @@ async function saveHang(){
 function goHangEdit(id){
   if(!id) return;
   if(!Store.works.some(w=>w.id===id)) return;
-  Store.currentId=id; editing=null; Store.hangMode='edit';
+  Store.currentId=id; editing=null; Store.hangMode='edit'; Store.hangTab='frame';
   setActiveViewUI('hang'); renderHangView();
 }
 function goHangHome(){ Store.hangMode='home'; editing=null; renderHangView(); }
 
-/* ---------- 我的 ---------- */
+/* 我的 */
 function updateNetStatus(){
   const el=$('#netStatus'); if(!el) return;
   if(navigator.onLine){
@@ -1984,7 +2093,7 @@ function switchView(name){
   updateBatchBar();
 }
 
-/* ---------- 导出 ---------- */
+/* 导出 */
 function loadImage(src){
   return new Promise((resolve,reject)=>{
     const img=new Image();
@@ -2160,7 +2269,7 @@ async function exportScene(){
   }
 }
 
-/* ---------- 备份 ---------- */
+/* 备份 */
 function blobToDataURL(blob){
   return new Promise((resolve,reject)=>{
     const fr=new FileReader();
@@ -2255,7 +2364,7 @@ async function importBackup(file){
   toast(`导入完成：成功 ${ok} 张${skip?`，跳过 ${skip} 张`:''}`,ok?'success':'error',4200);
 }
 
-/* ---------- 动作 ---------- */
+/* 动作 */
 async function handleAction(action,el){
   switch(action){
     case 'go-hang': switchView('hang'); break;
@@ -2332,7 +2441,23 @@ function bindEvents(){
     const actionEl=e.target.closest('[data-action]');
     if(actionEl){ handleAction(actionEl.dataset.action,actionEl); return; }
 
-    // 批量装裱模态里的选项
+    // 装裱二级标签切换
+    const hangTabEl=e.target.closest('[data-hang-tab]');
+    if(hangTabEl){
+      const key=hangTabEl.dataset.hangTab;
+      if(key&&key!==Store.hangTab){
+        Store.hangTab=key;
+        $$('.hang-tab').forEach(b=>{
+          const on=b.dataset.hangTab===key;
+          b.classList.toggle('is-on',on);
+          b.setAttribute('aria-selected',String(on));
+        });
+        renderHangPanel();
+      }
+      return;
+    }
+
+    // 批量模态选项
     if(batchDraftFrame && !$('#batchModal').hidden){
       const pEl=e.target.closest('[data-batch-preset]');
       if(pEl){
@@ -2359,7 +2484,7 @@ function bindEvents(){
       }
     }
 
-    // 批量模式下点卡片：选择，不跳展厅
+    // 批量模式点卡片选择
     if(Store.batchMode && Store.view==='library'){
       const cardEl=e.target.closest('[data-open]');
       if(cardEl){
@@ -2446,17 +2571,25 @@ function bindEvents(){
       case 'f-note': editing.note=t.value; break;
       case 'f-bw':
         editing.frame.borderWidth=Number(t.value);
-        $('#v-bw').textContent=t.value; syncHangPreview(); break;
+        const vbw=$('#v-bw'); if(vbw) vbw.textContent=t.value;
+        syncHangPreview(); break;
       case 'f-mw':
         if(editing.frame.matColor==='transparent') break;
         editing.frame.matWidth=Number(t.value);
-        $('#v-mw').textContent=t.value; syncHangPreview(); break;
+        const vmw=$('#v-mw'); if(vmw) vmw.textContent=t.value;
+        syncHangPreview(); break;
       case 'f-glass': editing.frame.glass=t.checked; syncHangPreview(); break;
       case 'f-shadow': editing.frame.shadow=t.checked; syncHangPreview(); break;
     }
   });
 
-  // 批量模态里的滑块与开关
+  $('#hangEditor').addEventListener('change',e=>{
+    if(!editing) return;
+    const t=e.target;
+    if(t.id==='f-glass') editing.frame.glass=t.checked;
+    else if(t.id==='f-shadow') editing.frame.shadow=t.checked;
+  });
+
   const bmBody=$('#batchModalBody');
   if(bmBody){
     bmBody.addEventListener('input',e=>{
@@ -2521,7 +2654,6 @@ function bindEvents(){
     if(e.key==='ArrowRight'){ e.preventDefault(); step(1); }
   });
 
-  // 拖拽上传
   const dropZone=$('#hangDrop');
   if(dropZone){
     ['dragenter','dragover'].forEach(ev=>{
@@ -2536,7 +2668,6 @@ function bindEvents(){
     });
   }
 
-  // 剪贴板粘贴图片
   document.addEventListener('paste',e=>{
     const t=e.target;
     if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable)) return;
@@ -2560,7 +2691,7 @@ function bindEvents(){
   window.addEventListener('offline',()=>{ updateNetStatus(); toast('已离线，本地画廊仍可用','info',3000); });
 }
 
-/* ---------- PWA ---------- */
+/* PWA */
 window.addEventListener('beforeinstallprompt',e=>{
   e.preventDefault();
   deferredPrompt=e;
@@ -2589,7 +2720,7 @@ function registerSW(){
   }).catch(()=>console.info('[猪蛋画廊] 未检测到 sw.js，离线缓存未启用'));
 }
 
-/* ---------- 启动 ---------- */
+/* 启动 */
 async function boot(){
   setupManifest();
   loadSettings();
