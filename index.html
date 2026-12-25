@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f6f6f4">
+<meta name="theme-color" content="#f6f4ef">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="猪蛋画廊">
@@ -11,8 +11,21 @@
 <link rel="manifest" href="./manifest.json">
 <style>
 :root{
-  --bg:#f6f6f4; --ink:#1b1b1b; --ink-2:#636363; --ink-3:#9a9a9a;
-  --line:rgba(0,0,0,.085); --card:#fff; --radius:16px;
+  --bg:#f6f4ef;
+  --surface:#fffdf9;
+  --surface-2:#f1eee7;
+  --ink:#1f1c18;
+  --ink-2:#676158;
+  --ink-3:#9a9388;
+  --line:rgba(31,28,24,.1);
+  --line-strong:rgba(31,28,24,.18);
+  --accent:#3d2a1c;
+  --accent-ink:#fff;
+  --danger:#b3261e;
+  --radius:16px;
+  --radius-sm:11px;
+  --shadow:0 18px 40px -28px rgba(25,20,15,.45);
+  --shadow-soft:0 8px 24px -18px rgba(25,20,15,.35);
   --safe-b:env(safe-area-inset-bottom,0px);
   --safe-l:env(safe-area-inset-left,0px);
   --safe-r:env(safe-area-inset-right,0px);
@@ -22,7 +35,8 @@ html,body{height:100%;height:100dvh;margin:0;overflow:hidden;background:var(--bg
 body{
   color:var(--ink);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-  font-size:15px;line-height:1.5;
+  font-size:15px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;
 }
 button{font-family:inherit}
 img{max-width:100%}
@@ -31,33 +45,40 @@ img{max-width:100%}
 .views{position:relative;flex:1;min-height:0;overflow:hidden}
 .view{
   position:absolute;inset:0;display:none;overflow-y:auto;
-  -webkit-overflow-scrolling:touch;padding-bottom:24px;
+  -webkit-overflow-scrolling:touch;padding-bottom:28px;
 }
 .view.is-active{display:block}
 .view--scene{padding-bottom:0;overflow:hidden}
 .view--scene.is-active{display:flex;flex-direction:column;overflow:hidden}
 
-.page-head{padding:16px 16px 8px}
-.page-head h1{margin:0;font-size:21px;font-weight:650;letter-spacing:.01em}
-.page-head p{margin:4px 0 0;font-size:12.5px;color:var(--ink-3)}
+/* 通用页头 */
+.page-head{padding:18px 16px 10px}
+.page-head__eyebrow{
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-3);margin:0 0 4px;font-weight:600;
+}
+.page-head h1{margin:0;font-size:22px;font-weight:680;letter-spacing:.01em}
+.page-head p{margin:5px 0 0;font-size:13px;color:var(--ink-2);line-height:1.6}
 
+/* 底部导航 */
 .tabbar{
   display:flex;flex-shrink:0;
-  background:rgba(255,255,255,.92);
+  background:rgba(255,253,249,.94);
   -webkit-backdrop-filter:saturate(180%) blur(18px);
   backdrop-filter:saturate(180%) blur(18px);
   border-top:1px solid var(--line);
   padding:6px calc(8px + var(--safe-r)) max(6px,var(--safe-b)) calc(8px + var(--safe-l));
 }
 .tabbar__btn{
-  flex:1;border:0;background:none;min-height:46px;padding:4px 0;
+  flex:1;border:0;background:none;min-height:48px;padding:4px 0;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-  color:var(--ink-3);font-size:10.5px;cursor:pointer;
-  border-radius:12px;transition:color .18s,background .18s;
+  color:var(--ink-3);font-size:10.5px;font-weight:500;cursor:pointer;
+  border-radius:13px;transition:color .18s,background .18s;
 }
-.tabbar__btn svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.tabbar__btn.is-active{color:var(--ink);background:rgba(0,0,0,.035)}
+.tabbar__btn svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.tabbar__btn.is-active{color:var(--ink);background:rgba(31,28,24,.055);font-weight:650}
 
+/* 展厅 */
 .scene{
   flex:1;min-height:0;display:flex;flex-direction:column;
   position:relative;overflow:hidden;background:var(--wall,#faf9f7);
@@ -65,10 +86,10 @@ img{max-width:100%}
 .scene__wall{
   position:relative;flex:1;min-height:0;display:flex;overflow:hidden;
   background:
-    radial-gradient(85% 55% at 50% -6%, rgba(var(--spot,255,255,255),var(--sa1,.4)), transparent 62%),
-    radial-gradient(60% 40% at 16% -2%, rgba(var(--spot,255,255,255),var(--sa2,.25)), transparent 58%),
-    radial-gradient(60% 40% at 84% -2%, rgba(var(--spot,255,255,255),var(--sa2,.25)), transparent 58%),
-    var(--wall,#faf9f7);
+    radial-gradient(85% 55% at 50% -8%, rgba(var(--spot,255,255,255),var(--sa1,.42)), transparent 62%),
+    radial-gradient(55% 38% at 16% -2%, rgba(var(--spot,255,255,255),var(--sa2,.25)), transparent 58%),
+    radial-gradient(55% 38% at 84% -2%, rgba(var(--spot,255,255,255),var(--sa2,.25)), transparent 58%),
+    linear-gradient(180deg,var(--wall,#faf9f7),#f3f0e9);
   transition:background .35s ease;
 }
 .scene__wall::after{
@@ -76,65 +97,72 @@ img{max-width:100%}
   background:var(--light-overlay,transparent);
   mix-blend-mode:soft-light;transition:background .35s ease;
 }
+.scene__badge{
+  position:absolute;top:12px;left:12px;z-index:5;
+  font-size:11px;font-weight:550;color:var(--ink-2);
+  background:rgba(255,253,249,.78);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border:1px solid var(--line);border-radius:999px;padding:5px 11px;
+  pointer-events:none;box-shadow:var(--shadow-soft);
+}
 .scene__toolbar{
   position:absolute;top:10px;right:10px;z-index:6;
   display:flex;align-items:center;gap:2px;padding:3px;
-  background:rgba(255,255,255,.82);
+  background:rgba(255,253,249,.86);
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
   border:1px solid var(--line);border-radius:999px;
-  box-shadow:0 6px 18px -10px rgba(0,0,0,.25);
+  box-shadow:var(--shadow-soft);
 }
 .scene__toolbar button{
   border:0;background:none;border-radius:999px;
-  padding:6px 11px;font-size:12px;color:var(--ink-2);cursor:pointer;
+  padding:6px 11px;font-size:12px;font-weight:550;color:var(--ink-2);cursor:pointer;
   white-space:nowrap;display:inline-flex;align-items:center;gap:4px;
+  transition:background .16s,color .16s;
 }
-.scene__toolbar button svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8}
-.scene__toolbar button.is-on{background:#1b1b1b;color:#fff}
+.scene__toolbar button svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.scene__toolbar button.is-on{background:var(--accent);color:#fff}
 .scene__toolbar .tool-divider{width:1px;height:18px;background:var(--line);margin:0 2px}
-.scene__badge{
-  position:absolute;top:12px;left:12px;z-index:5;
-  font-size:11px;color:var(--ink-2);background:rgba(255,255,255,.7);
-  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
-  border:1px solid var(--line);border-radius:999px;padding:4px 10px;
-  pointer-events:none;
-}
 .scene__skirting{
-  height:12px;flex-shrink:0;background:linear-gradient(#fdfcfa,#eeece7);
-  border-bottom:1px solid rgba(0,0,0,.07);
+  height:13px;flex-shrink:0;
+  background:linear-gradient(#fdfcfa,#eeece6);
+  border-bottom:1px solid rgba(0,0,0,.06);
 }
 .scene__floor{
   height:16%;min-height:58px;max-height:130px;flex-shrink:0;
-  background:linear-gradient(#e6e2da,#d3cec4);
+  background:linear-gradient(#e8e4db,#d4cec3);
 }
 
 .stage{
   position:relative;z-index:1;flex:1;min-height:0;width:100%;
   display:flex;overflow:auto;-webkit-overflow-scrolling:touch;
-  padding:10px 12px 56px;
+  padding:10px 12px 58px;
 }
 .stage--single{align-items:flex-start;justify-content:center;touch-action:pan-y}
 .stage--single .artwork{margin:auto 0}
 .stage--grid{
   display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));
   gap:16px 12px;align-items:start;align-content:start;
-  padding:52px 12px 76px;
+  padding:54px 12px 78px;
 }
-.stage--grid .artwork{cursor:pointer;width:100%}
+.stage--grid .artwork{cursor:pointer;width:100%;transition:transform .16s}
+.stage--grid .artwork:active{transform:scale(.985)}
 
 .stage__nav{
   position:absolute;left:50%;bottom:10px;transform:translateX(-50%);
   z-index:3;display:flex;align-items:center;gap:6px;
-  background:rgba(255,255,255,.84);
+  background:rgba(255,253,249,.86);
   -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
   padding:4px 7px;border-radius:999px;border:1px solid var(--line);
-  font-size:12px;color:var(--ink-2);
+  font-size:12px;font-weight:550;color:var(--ink-2);
+  box-shadow:var(--shadow-soft);
 }
 .stage__nav button{
   border:0;background:none;font-size:20px;line-height:1;
   color:var(--ink-2);cursor:pointer;padding:1px 8px;
 }
+.stage__nav .nav-count{font-variant-numeric:tabular-nums;min-width:46px;text-align:center}
 
+/* 作品与画框 */
 .artwork{
   --k:.62;margin:0;display:flex;flex-direction:column;align-items:center;
   gap:10px;max-width:100%;
@@ -148,24 +176,25 @@ img{max-width:100%}
   max-width:100%;
   padding:calc(var(--bw,18) * var(--k) * 1px);
   border-radius:2px;
-  box-shadow:0 16px 30px -14px rgba(0,0,0,.42),0 6px 12px -8px rgba(0,0,0,.22);
+  box-shadow:0 18px 34px -16px rgba(0,0,0,.42),0 6px 12px -8px rgba(0,0,0,.2);
   transition:padding .18s ease;
 }
 .artwork--noshadow .artwork__frame{box-shadow:none}
 
+/* 13 种画框 */
 .frame--walnut{background-color:#4a2f1d;background-image:repeating-linear-gradient(92deg,rgba(0,0,0,.13) 0 2px,rgba(255,255,255,.05) 2px 5px),linear-gradient(135deg,#5e3d26,#33200f)}
 .frame--dark-walnut{background:linear-gradient(135deg,#2e1d12,#1a0f08)}
 .frame--oak{background:linear-gradient(135deg,#c49a6c,#9a7146)}
 .frame--black{background:linear-gradient(135deg,#2b2b2b,#101010)}
 .frame--charcoal{background:linear-gradient(135deg,#4a4a4a,#242424)}
-.frame--white{background:linear-gradient(135deg,#ffffff,#e6e3dc);box-shadow:0 16px 30px -14px rgba(0,0,0,.42),0 6px 12px -8px rgba(0,0,0,.22),inset 0 0 0 1px rgba(0,0,0,.07)}
+.frame--white{background:linear-gradient(135deg,#ffffff,#e6e3dc);box-shadow:0 18px 34px -16px rgba(0,0,0,.42),0 6px 12px -8px rgba(0,0,0,.2),inset 0 0 0 1px rgba(0,0,0,.07)}
 .frame--cream{background:linear-gradient(135deg,#f2ead9,#d8ccb6)}
 .frame--brass{background:linear-gradient(135deg,#e2c07a 0%,#a4813c 42%,#dcb96e 68%,#8f6f30 100%)}
 .frame--silver{background:linear-gradient(135deg,#e6e9ee,#9da3ab)}
 .frame--rose-gold{background:linear-gradient(135deg,#e9bcb2,#b77f73)}
 .frame--forest{background:linear-gradient(135deg,#2f4c3e,#16261e)}
 .frame--navy{background:linear-gradient(135deg,#243a52,#111d2a)}
-.frame--none{background:transparent;box-shadow:0 16px 30px -14px rgba(0,0,0,.32),0 6px 12px -8px rgba(0,0,0,.18)}
+.frame--none{background:transparent;box-shadow:0 18px 34px -16px rgba(0,0,0,.3),0 6px 12px -8px rgba(0,0,0,.16)}
 .artwork--noshadow .frame--none{box-shadow:none}
 
 .artwork__mat{
@@ -193,157 +222,187 @@ img{max-width:100%}
 .artwork--noglass .artwork__glass{display:none}
 
 .label{text-align:center;max-width:min(90vw,560px);padding:0 8px}
-.label__title{margin:0;font-size:15px;font-weight:650}
-.label__meta{margin:3px 0 0;font-size:12px;color:var(--ink-2)}
-.label__note{margin:6px 0 0;font-size:12.5px;color:var(--ink-2);line-height:1.6}
+.label__title{margin:0;font-size:16px;font-weight:680;letter-spacing:.01em}
+.label__meta{margin:3px 0 0;font-size:12px;color:var(--ink-2);letter-spacing:.02em}
+.label__note{margin:7px 0 0;font-size:12.5px;color:var(--ink-2);line-height:1.65}
 .artwork__mini{
-  margin:0;font-size:12px;color:var(--ink-2);max-width:100%;
+  margin:0;font-size:12px;font-weight:500;color:var(--ink-2);max-width:100%;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 }
 
-.lib-controls{display:flex;gap:8px;padding:0 16px 10px;flex-wrap:wrap}
+/* 作品库 */
+.lib-controls{display:flex;gap:8px;padding:0 16px 12px;flex-wrap:wrap}
 .lib-controls input[type=search],
 .lib-controls select{
-  border:1px solid var(--line);border-radius:11px;
-  background:#fff;color:var(--ink);font-family:inherit;font-size:16px;
-  padding:9px 12px;outline:none;
+  border:1px solid var(--line);border-radius:var(--radius-sm);
+  background:var(--surface);color:var(--ink);font-family:inherit;font-size:16px;
+  padding:9px 12px;outline:none;box-shadow:var(--shadow-soft);
 }
 .lib-controls input[type=search]{flex:1;min-width:150px}
-.lib-controls select{font-size:14px}
+.lib-controls select{font-size:13.5px}
 
 .grid{
-  display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));
   gap:12px;padding:4px 16px 80px;width:100%;
 }
 .card{
-  position:relative;background:var(--card);border-radius:var(--radius);
+  background:var(--surface);border-radius:var(--radius);
   overflow:hidden;border:1px solid var(--line);cursor:pointer;
+  box-shadow:var(--shadow-soft);display:flex;flex-direction:column;
+  transition:transform .16s ease,box-shadow .16s ease;
 }
-.card__thumb{aspect-ratio:1/1;background:#f2f0ec;display:flex;align-items:center;justify-content:center}
+.card:active{transform:scale(.985)}
+.card__thumb{aspect-ratio:1/1;background:#f1eee7;display:flex;align-items:center;justify-content:center}
 .card__thumb img{width:100%;height:100%;object-fit:contain}
-.card__body{padding:8px 10px 10px}
-.card__title{font-size:13px;font-weight:550;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.card__meta{font-size:11px;color:var(--ink-3);margin-top:2px}
-.card__tools{position:absolute;top:6px;right:6px;display:flex;gap:5px}
-.card__btn{
-  border:0;cursor:pointer;background:rgba(0,0,0,.62);color:#fff;
-  font-size:11px;padding:4px 8px;border-radius:999px;
+.card__body{padding:9px 11px 7px;flex:1}
+.card__title{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card__meta{font-size:11px;color:var(--ink-3);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card__actions{
+  display:flex;gap:6px;padding:0 9px 9px;
 }
-.card__btn--danger{background:rgba(170,40,34,.86)}
+.card__btn{
+  flex:1;border:1px solid var(--line);background:var(--surface-2);color:var(--ink-2);
+  font-size:11.5px;font-weight:550;padding:6px 0;border-radius:9px;cursor:pointer;
+}
+.card__btn--danger{color:var(--danger);border-color:rgba(179,38,30,.2);background:rgba(179,38,30,.05)}
 
+/* 挂画一级 / 二级 */
 .hang{padding:0 16px 80px;display:flex;flex-direction:column;gap:12px}
 .hang__upload{
-  background:var(--card);border:1px dashed rgba(0,0,0,.18);
+  background:var(--surface);border:1px dashed var(--line-strong);
   border-radius:var(--radius);padding:22px 16px;text-align:center;
+  box-shadow:var(--shadow);
 }
 .hang__upload .btn{width:100%}
-.hang__list-title{margin:4px 2px 0;font-size:12.5px;font-weight:600;color:var(--ink-2);letter-spacing:.04em}
+.hang__upload-icon{font-size:28px;margin-bottom:4px;opacity:.75}
+.hang__list-title{
+  display:flex;align-items:center;justify-content:space-between;
+  margin:6px 2px 0;font-size:12.5px;font-weight:650;color:var(--ink-2);letter-spacing:.04em;
+}
+.hang__list-title span{font-weight:500;color:var(--ink-3);font-size:11.5px}
 .work-list{display:flex;flex-direction:column;gap:8px}
 .work-row{
   display:flex;align-items:center;gap:11px;
-  background:var(--card);border:1px solid var(--line);
+  background:var(--surface);border:1px solid var(--line);
   border-radius:13px;padding:9px 11px;cursor:pointer;
+  box-shadow:var(--shadow-soft);
 }
 .work-row__thumb{
-  width:46px;height:46px;border-radius:9px;background:#f2f0ec;flex-shrink:0;
+  width:48px;height:48px;border-radius:9px;background:#f1eee7;flex-shrink:0;
   display:flex;align-items:center;justify-content:center;overflow:hidden;
 }
 .work-row__thumb img{width:100%;height:100%;object-fit:cover}
 .work-row__info{flex:1;min-width:0}
-.work-row__title{font-size:14px;font-weight:550;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.work-row__title{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .work-row__meta{font-size:11.5px;color:var(--ink-3);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .work-row__btn{
-  flex-shrink:0;font-size:12px;padding:6px 12px;border-radius:999px;
-  background:#1b1b1b;color:#fff;
+  flex-shrink:0;font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;
+  background:var(--accent);color:#fff;
 }
 
 .subhead{
   position:sticky;top:0;z-index:8;
   display:flex;align-items:center;gap:10px;
-  padding:10px 16px;
-  background:rgba(246,246,244,.94);
+  padding:9px 16px;
+  background:rgba(246,244,239,.94);
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
   border-bottom:1px solid var(--line);
 }
 .subhead__back{
-  border:1px solid var(--line);background:var(--card);color:var(--ink);
-  border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;flex-shrink:0;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  border-radius:999px;padding:6px 12px;font-size:13px;font-weight:550;cursor:pointer;flex-shrink:0;
 }
-.subhead__title{min-width:0}
-.subhead__title h2{margin:0;font-size:15px;font-weight:650}
+.subhead__title{min-width:0;flex:1}
+.subhead__title h2{margin:0;font-size:15px;font-weight:680}
 .subhead__title p{
   margin:1px 0 0;font-size:11.5px;color:var(--ink-3);
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 }
+.subhead__save{flex-shrink:0}
 
-.hang-editor{display:flex;flex-direction:column;gap:12px;padding:12px 16px 80px}
+.hang-editor{display:flex;flex-direction:column;gap:12px;padding:12px 16px 90px}
 .hang-editor__preview{display:flex;flex-direction:column;gap:12px}
 .hang-editor__controls{display:flex;flex-direction:column;gap:12px}
 .hang__preview{
-  background:#f2f0ec;border-radius:var(--radius);padding:16px 12px;
-  display:flex;align-items:center;justify-content:center;min-height:180px;
+  background:linear-gradient(180deg,#f3f0e9,#eae6dc);
+  border-radius:var(--radius);padding:18px 12px;
+  display:flex;align-items:center;justify-content:center;min-height:190px;
   border:1px solid var(--line);overflow:hidden;
 }
-.hang__preview .artwork{--k:.42}
-.hang__preview .artwork__img{max-width:min(62vw,300px);max-height:30dvh}
+.hang__preview .artwork{--k:.44}
+.hang__preview .artwork__img{max-width:min(62vw,310px);max-height:30dvh}
 
 .pad{padding:0 16px 80px}
 .panel{
-  background:var(--card);border:1px solid var(--line);
-  border-radius:var(--radius);padding:14px;margin-bottom:12px;
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:15px;margin-bottom:12px;
+  box-shadow:var(--shadow-soft);
 }
-.panel h2{margin:0 0 10px;font-size:12.5px;font-weight:650;color:var(--ink-2);letter-spacing:.04em}
+.panel h2{
+  margin:0 0 11px;font-size:12.5px;font-weight:680;color:var(--ink-2);
+  letter-spacing:.05em;display:flex;align-items:center;gap:7px;
+}
+.panel h2 .dot{
+  width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.75;flex-shrink:0;
+}
 
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);
-  padding:10px 16px;border-radius:12px;font-size:14px;cursor:pointer;
+  min-height:44px;border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  padding:10px 16px;border-radius:12px;font-size:14px;font-weight:550;cursor:pointer;
+  transition:transform .1s,background .16s;
 }
-.btn--primary{background:#1b1b1b;color:#fff;border-color:#1b1b1b}
-.btn--danger{color:#b3261e;border-color:rgba(179,38,30,.28)}
-.btn--block{width:100%;margin-bottom:10px}
+.btn:active{transform:scale(.985)}
+.btn--primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn--danger{color:var(--danger);border-color:rgba(179,38,30,.25);background:rgba(179,38,30,.04)}
+.btn--block{width:100%;margin-bottom:9px}
+.btn--small{min-height:36px;padding:6px 12px;font-size:13px;border-radius:10px}
 
 .field{display:block;margin-bottom:12px}
-.field > span{display:block;font-size:12.5px;color:var(--ink-2);margin-bottom:5px}
-.field > span b{color:var(--ink)}
+.field > span{display:block;font-size:12.5px;color:var(--ink-2);margin-bottom:5px;font-weight:500}
+.field > span b{color:var(--ink);font-weight:650}
 .field input[type=text],.field input[type=date],.field textarea{
   width:100%;border:1px solid var(--line);border-radius:10px;
   padding:10px 12px;font-size:16px;font-family:inherit;color:var(--ink);
-  background:#fbfbfa;outline:none;
+  background:var(--surface-2);outline:none;transition:border-color .16s,background .16s;
 }
-.field textarea{resize:vertical;min-height:72px;line-height:1.6}
-.field input:focus,.field textarea:focus{border-color:#1b1b1b;background:#fff}
+.field textarea{resize:vertical;min-height:76px;line-height:1.6}
+.field input:focus,.field textarea:focus{border-color:var(--accent);background:#fff}
 
 input[type=range]{
   -webkit-appearance:none;appearance:none;width:100%;height:32px;background:transparent;cursor:pointer;
 }
-input[type=range]::-webkit-slider-runnable-track{height:3px;background:#e2e0db;border-radius:2px}
+input[type=range]:disabled{opacity:.35;cursor:not-allowed}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:#dedad1;border-radius:2px}
 input[type=range]::-webkit-slider-thumb{
   -webkit-appearance:none;width:20px;height:20px;border-radius:50%;
-  background:#1b1b1b;margin-top:-8.5px;box-shadow:0 1px 4px rgba(0,0,0,.25);
+  background:var(--accent);margin-top:-8.5px;box-shadow:0 1px 4px rgba(0,0,0,.25);
 }
 
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{
-  border:1px solid var(--line);background:#fbfbfa;color:var(--ink-2);
-  padding:8px 14px;border-radius:999px;font-size:13px;cursor:pointer;
+  border:1px solid var(--line);background:var(--surface-2);color:var(--ink-2);
+  padding:8px 14px;border-radius:999px;font-size:13px;font-weight:500;cursor:pointer;
+  transition:all .16s;
 }
-.chip.is-on{background:#1b1b1b;border-color:#1b1b1b;color:#fff}
+.chip.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
 
 .swatches{
-  display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));
   gap:9px;
 }
 .swatch{
   width:100%;aspect-ratio:1/1;border-radius:12px;border:2px solid transparent;
   cursor:pointer;position:relative;padding:0;overflow:hidden;
-  box-shadow:inset 0 0 0 1px rgba(0,0,0,.1);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.09);
+  transition:transform .12s;
 }
-.swatch.is-on{border-color:#1b1b1b;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1),0 0 0 2px rgba(27,27,27,.15)}
+.swatch:active{transform:scale(.96)}
+.swatch.is-on{border-color:var(--accent);box-shadow:inset 0 0 0 1px rgba(0,0,0,.09),0 0 0 2px rgba(61,42,28,.18)}
 .swatch__name{
-  position:absolute;left:0;right:0;bottom:0;font-size:9px;line-height:1.3;
-  background:rgba(255,255,255,.9);color:#333;padding:2px 0;text-align:center;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  position:absolute;left:0;right:0;bottom:0;font-size:9px;line-height:1.35;
+  background:rgba(255,253,249,.92);color:#3a352e;padding:2px 0;text-align:center;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:550;
 }
 .swatch--walnut{background:linear-gradient(135deg,#5e3d26,#33200f)}
 .swatch--dark-walnut{background:linear-gradient(135deg,#2e1d12,#1a0f08)}
@@ -365,50 +424,53 @@ input[type=range]::-webkit-slider-thumb{
 }
 .switch:first-of-type{border-top:0}
 .switch input{width:44px;height:26px;-webkit-appearance:none;appearance:none;
-  background:#e2e0db;border-radius:999px;position:relative;cursor:pointer;flex-shrink:0}
+  background:#dedad1;border-radius:999px;position:relative;cursor:pointer;flex-shrink:0;transition:background .2s}
 .switch input::after{
   content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;
   border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.22);
 }
-.switch input:checked{background:#1b1b1b}
+.switch input:checked{background:var(--accent)}
 .switch input:checked::after{transform:translateX(18px)}
 
-.hint{font-size:12.5px;color:var(--ink-3);line-height:1.6;margin:6px 0 0}
-.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(0,0,0,.06);color:var(--ink-2)}
+.hint{font-size:12.5px;color:var(--ink-3);line-height:1.65;margin:7px 0 0}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(61,42,28,.08);color:var(--accent);font-weight:550}
 
 .empty{
-  width:100%;text-align:center;padding:38px 18px;
+  width:100%;text-align:center;padding:42px 18px;
   color:var(--ink-3);display:flex;flex-direction:column;align-items:center;gap:8px;
 }
-.empty__icon{font-size:38px;opacity:.35}
-.empty h2{margin:0;font-size:16px;color:var(--ink)}
-.empty p{margin:0;font-size:13px;max-width:260px;line-height:1.7}
-.empty .btn{margin-top:8px}
+.empty__icon{font-size:38px;opacity:.32}
+.empty h2{margin:0;font-size:16px;color:var(--ink);font-weight:650}
+.empty p{margin:0;font-size:13px;max-width:270px;line-height:1.7}
+.empty .btn{margin-top:10px}
 
 .toast{
-  position:fixed;left:50%;bottom:calc(68px + var(--safe-b));
+  position:fixed;left:50%;bottom:calc(70px + var(--safe-b));
   transform:translate(-50%,10px);
-  background:rgba(30,30,30,.95);color:#fff;
+  background:rgba(31,28,24,.95);color:#fff;
   padding:10px 16px;border-radius:999px;font-size:13px;
   opacity:0;pointer-events:none;transition:.25s ease;z-index:100;
   max-width:88vw;text-align:center;line-height:1.5;
+  box-shadow:0 10px 30px -12px rgba(0,0,0,.5);
 }
 .toast.is-show{opacity:1;transform:translate(-50%,0)}
-.toast--error{background:rgba(186,44,44,.96)}
-.toast--success{background:rgba(32,116,73,.96)}
+.toast--error{background:rgba(179,38,30,.96)}
+.toast--success{background:rgba(34,110,72,.96)}
 
+/* 宽屏 */
 @media (min-width:700px){
   .artwork{--k:.9}
   .stage--single .artwork__img{max-height:min(46dvh,520px)}
-  .grid,.stage--grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;padding-left:24px;padding-right:24px}
+  .grid,.stage--grid{grid-template-columns:repeat(auto-fill,minmax(164px,1fr));gap:16px;padding-left:24px;padding-right:24px}
   .pad,.hang,.hang-editor{padding-left:24px;padding-right:24px}
-  .page-head{padding:22px 24px 10px}
+  .page-head{padding:24px 24px 10px}
   .hang{max-width:760px;margin:0 auto;width:100%}
   .subhead{padding-left:24px;padding-right:24px}
   .lib-controls{padding-left:24px;padding-right:24px}
 }
 @media (min-width:1000px){ .artwork{--k:1.05} }
 
+/* 横屏适配 */
 @media (orientation:landscape) and (max-height:620px){
   .tabbar{padding-top:3px;padding-bottom:max(3px,var(--safe-b))}
   .tabbar__btn{flex-direction:row;gap:6px;min-height:36px;font-size:11.5px;padding:3px 0}
@@ -431,7 +493,7 @@ input[type=range]::-webkit-slider-thumb{
   .stage--grid .artwork{--k:.32}
   .stage__nav{bottom:6px;padding:3px 6px}
   .stage__nav button{font-size:18px}
-  .grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;padding:2px 16px 70px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:10px;padding:2px 16px 70px}
   .subhead{padding:6px 16px}
   .hang-editor{
     display:grid;grid-template-columns:minmax(280px,42%) 1fr;
@@ -456,6 +518,8 @@ input[type=range]::-webkit-slider-thumb{
 
 <div class="app">
   <main class="views">
+
+    <!-- 展厅 -->
     <section class="view view--scene" id="view-scene">
       <div class="scene" id="scene">
         <div class="scene__wall">
@@ -468,8 +532,10 @@ input[type=range]::-webkit-slider-thumb{
       </div>
     </section>
 
+    <!-- 作品库 -->
     <section class="view" id="view-library">
       <header class="page-head">
+        <p class="page-head__eyebrow">Library</p>
         <h1>作品库</h1>
         <p id="libraryCount">—</p>
       </header>
@@ -485,16 +551,19 @@ input[type=range]::-webkit-slider-thumb{
       <div class="grid" id="libraryGrid"></div>
     </section>
 
+    <!-- 挂画 -->
     <section class="view" id="view-hang">
       <div id="hangHome">
         <header class="page-head">
+          <p class="page-head__eyebrow">Hang</p>
           <h1>挂画</h1>
-          <p>上传新照片，或从已有作品里选一张来调整画框与展签。</p>
+          <p>上传新照片，或选一张已有作品调整画框、卡纸和展签。</p>
         </header>
         <div class="hang">
           <div class="hang__upload">
+            <div class="hang__upload-icon">＋</div>
             <button class="btn btn--primary" data-action="pick">上传新照片</button>
-            <p class="hint">可一次选多张；自动压缩至 2000px、生成缩略图，并尝试读取 JPEG 的拍摄日期与器材信息。照片只保存在本机 IndexedDB。</p>
+            <p class="hint">可一次选多张；自动压缩至 2000px 并生成缩略图，照片只保存在本机 IndexedDB。</p>
           </div>
           <div id="hangExisting"></div>
         </div>
@@ -507,60 +576,65 @@ input[type=range]::-webkit-slider-thumb{
             <h2>装裱与展签</h2>
             <p id="hangEditSub">调整画框、卡纸和作品信息</p>
           </div>
+          <button class="btn btn--primary btn--small subhead__save" data-action="save-hang">保存</button>
         </div>
         <div id="hangEditor"></div>
       </div>
     </section>
 
+    <!-- 我的 -->
     <section class="view" id="view-me">
       <header class="page-head">
+        <p class="page-head__eyebrow">Settings</p>
         <h1>我的</h1>
         <p>猪蛋画廊的展厅环境、灯光与本地数据。</p>
       </header>
       <div class="pad" id="mePad">
         <div class="panel">
-          <h2>墙面</h2>
+          <h2><span class="dot"></span>展厅环境</h2>
           <div class="chips" id="wallChips"></div>
-        </div>
-        <div class="panel">
-          <h2>灯光</h2>
-          <div class="chips" id="lightChips"></div>
+          <div class="chips" id="lightChips" style="margin-top:10px"></div>
           <label class="field" style="margin-top:14px;margin-bottom:0">
             <span>射灯强度 <b id="spotVal">70</b>%</span>
             <input type="range" id="spotRange" min="0" max="100" value="70">
           </label>
         </div>
+
         <div class="panel">
-          <h2>展厅排布</h2>
+          <h2><span class="dot"></span>展示方式</h2>
           <div class="chips" id="modeChips"></div>
           <label class="switch" style="margin-top:12px">
             <span>单幅自动播放（约 5 秒切换）</span>
             <input type="checkbox" id="autoPlayToggle">
           </label>
-          <p class="hint">单幅模式导出当前作品；多幅模式导出整面墙（全部作品）。</p>
+          <p class="hint">单幅模式导出当前这一幅；多幅模式导出整面墙的全部作品。</p>
         </div>
+
         <div class="panel">
-          <h2>导出</h2>
+          <h2><span class="dot"></span>导出与备份</h2>
           <button class="btn btn--block" data-action="export-scene">导出当前展厅效果图</button>
           <button class="btn btn--block" data-action="export-json">导出 JSON 备份</button>
           <button class="btn btn--block" data-action="import-json">导入 JSON（合并）</button>
           <button class="btn btn--block" data-action="import-json-replace">导入 JSON（覆盖）</button>
-          <p class="hint">效果图也会跟随当前单幅 / 多幅模式：单幅=这一幅，多幅=整面墙。</p>
+          <p class="hint">效果图会跟随当前单幅 / 多幅模式：单幅=这一幅，多幅=整面墙。</p>
         </div>
+
         <div class="panel">
-          <h2>应用与离线</h2>
+          <h2><span class="dot"></span>应用与离线</h2>
           <p class="hint" id="netStatus">正在检测网络状态…</p>
           <button class="btn btn--block" style="margin-top:12px" data-action="install-pwa">安装到桌面</button>
           <button class="btn btn--block" data-action="check-update">检查应用更新</button>
           <p class="hint" id="installHint">若按钮没有弹出安装提示，请用 Edge 右上角“…” → 应用 → 将此站点作为应用安装。</p>
         </div>
+
         <div class="panel">
-          <h2>本地数据</h2>
+          <h2><span class="dot"></span>本地数据</h2>
           <p class="hint" id="storageInfo">正在统计…</p>
           <button class="btn btn--danger btn--block" style="margin-top:12px" data-action="clear-all">清空全部作品</button>
         </div>
       </div>
     </section>
+
   </main>
 
   <nav class="tabbar" id="tabbar">
@@ -726,32 +800,25 @@ function isSameFrame(a,b){
     !!a.shadow===!!b.shadow;
 }
 
-/* ---------- PWA Manifest：动态 PNG 图标，修复 Edge 无法安装 ---------- */
+/* ---------- PWA Manifest：动态 PNG 图标 ---------- */
 function makePngIcon(size){
   const c=document.createElement('canvas');
   c.width=c.height=size;
   const ctx=c.getContext('2d');
-
-  ctx.fillStyle='#faf9f7';
-  ctx.fillRect(0,0,size,size);
-
+  ctx.fillStyle='#faf9f7'; ctx.fillRect(0,0,size,size);
   const pad=Math.round(size*0.17);
   ctx.strokeStyle='#4a2f1d';
   ctx.lineWidth=Math.max(2,Math.round(size*0.045));
   ctx.strokeRect(pad,pad,size-pad*2,size-pad*2);
-
   ctx.fillStyle='#e8e2d6';
   const inner=Math.round(size*0.07);
   ctx.fillRect(pad+inner,pad+inner,size-(pad+inner)*2,size-(pad+inner)*2);
-
   ctx.fillStyle='#c9a97a';
   ctx.beginPath();
   ctx.arc(size*0.5,size*0.5,size*0.095,0,Math.PI*2);
   ctx.fill();
-
   return c.toDataURL('image/png');
 }
-
 function setupManifest(){
   try{
     const base=location.origin + location.pathname.replace(/[^/]*$/,'');
@@ -764,8 +831,8 @@ function setupManifest(){
       scope: base,
       display: 'standalone',
       orientation: 'any',
-      background_color: '#f6f6f4',
-      theme_color: '#f6f6f4',
+      background_color: '#f6f4ef',
+      theme_color: '#f6f4ef',
       icons: [
         { src: makePngIcon(192), sizes: '192x192', type: 'image/png', purpose: 'any' },
         { src: makePngIcon(512), sizes: '512x512', type: 'image/png', purpose: 'any' },
@@ -780,10 +847,9 @@ function setupManifest(){
       link.rel='manifest';
       document.head.appendChild(link);
     }
+    link.type='application/manifest+json';
     link.href=url;
-  }catch(e){
-    console.warn('[猪蛋画廊] manifest 配置失败',e);
-  }
+  }catch(e){ console.warn('[猪蛋画廊] manifest 配置失败',e); }
 }
 
 /* ---------- IndexedDB ---------- */
@@ -1059,7 +1125,7 @@ async function handleFiles(fileList){
     const firstId=newIds[0]||(Store.works[0]&&Store.works[0].id);
     if(firstId){
       goHangEdit(firstId);
-      toast(`已上传 ${ok} 张${fail?`，${fail} 张失败`:''}`,'success',3400);
+      toast(`已上传 ${ok} 张${fail?`，${fail} 张失败`:''}，可继续调整装裱`,'success',3400);
     }
   }else renderAll();
 }
@@ -1087,10 +1153,9 @@ function artworkHTML(w,withLabel,opts={}){
          ${w.note?`<p class="label__note">${esc(w.note)}</p>`:''}
        </figcaption>`
     : `<figcaption class="artwork__mini">${esc(w.title||'未命名')}</figcaption>`;
-
-  const noMat = (f.matColor==='transparent');
-  const mw = noMat ? 0 : f.matWidth;
-  const matColor = noMat ? 'transparent' : f.matColor;
+  const noMat=(f.matColor==='transparent');
+  const mw=noMat?0:f.matWidth;
+  const matColor=noMat?'transparent':f.matColor;
 
   return `<figure class="${cls.join(' ')}" data-id="${esc(w.id)}"${openAttr}
     style="--bw:${f.borderWidth};--mw:${mw};--mat:${esc(matColor)}">
@@ -1154,7 +1219,7 @@ function renderScene(){
     const nav=works.length>1
       ? `<div class="stage__nav">
            <button data-action="prev" aria-label="上一幅">‹</button>
-           <span>${idx+1} / ${works.length}</span>
+           <span class="nav-count">${idx+1} / ${works.length}</span>
            <button data-action="next" aria-label="下一幅">›</button>
          </div>` : '';
     const slideClass=Store._slide?`slide-${Store._slide}`:'';
@@ -1206,8 +1271,8 @@ function renderLibrary(){
   if(sortSel&&sortSel.value!==Store.librarySort) sortSel.value=Store.librarySort;
   const list=getFilteredWorks();
   count.textContent=Store.works.length
-    ? `共 ${Store.works.length} 幅${list.length!==Store.works.length?` · 筛选出 ${list.length} 幅`:''}`
-    : '还没有作品';
+    ? `共 ${Store.works.length} 幅${list.length!==Store.works.length?` · 筛选出 ${list.length} 幅`:''} · 点卡片看展，点按钮装裱或删除`
+    : '还没有作品，先去挂画页上传一张吧';
   if(!Store.works.length){
     grid.innerHTML=`<div class="empty">
       <div class="empty__icon">🗂</div>
@@ -1221,22 +1286,23 @@ function renderLibrary(){
     grid.innerHTML=`<div class="empty">
       <div class="empty__icon">🔍</div>
       <h2>没有匹配的作品</h2>
+      <p>换个关键词，或清除搜索条件。</p>
       <button class="btn" data-action="clear-search">清除搜索</button>
     </div>`;
     return;
   }
   grid.innerHTML=list.map(w=>`
-    <div class="card" data-open="${esc(w.id)}">
+    <article class="card" data-open="${esc(w.id)}">
       <div class="card__thumb"><img src="${w._thumbUrl}" alt="${esc(w.title||'')}" loading="lazy"></div>
       <div class="card__body">
         <div class="card__title">${esc(w.title||'未命名')}</div>
         <div class="card__meta">${esc(w.date||(w.width?`${w.width}×${w.height}`:''))}</div>
       </div>
-      <div class="card__tools">
+      <div class="card__actions">
         <button class="card__btn" data-action="edit" data-id="${esc(w.id)}">装裱</button>
         <button class="card__btn card__btn--danger" data-action="delete" data-id="${esc(w.id)}">删除</button>
       </div>
-    </div>`).join('');
+    </article>`).join('');
 }
 
 /* ---------- 挂画 ---------- */
@@ -1251,15 +1317,16 @@ function renderHangHome(){
     return;
   }
   box.innerHTML=`
-    <div class="hang__list-title">选择已有作品装裱</div>
+    <div class="hang__list-title">已有作品 <span>${Store.works.length} 幅</span></div>
     <div class="work-list">
       ${Store.works.map(w=>{
         const f=w.frame||defaultFrame();
+        const matLabel=f.matColor==='transparent'?'无卡纸':`卡纸 ${f.matWidth}px`;
         return `<div class="work-row" data-edit-work="${esc(w.id)}">
           <div class="work-row__thumb"><img src="${w._thumbUrl}" alt=""></div>
           <div class="work-row__info">
             <div class="work-row__title">${esc(w.title||'未命名')}</div>
-            <div class="work-row__meta">${esc(frameName(f.type))} · 边框 ${f.borderWidth}px · 卡纸 ${f.matWidth}px</div>
+            <div class="work-row__meta">${esc(frameName(f.type))} · 边框 ${f.borderWidth}px · ${esc(matLabel)}</div>
           </div>
           <span class="work-row__btn">装裱</span>
         </div>`;
@@ -1302,7 +1369,7 @@ function renderHangEditor(){
           ${artworkHTML(Object.assign({},w,{frame:f,title:editing.title}),false)}
         </div>
         <div class="panel">
-          <h2>风格预设</h2>
+          <h2><span class="dot"></span>风格预设</h2>
           <div class="chips">
             ${PRESETS.map(p=>`<button class="chip ${isSameFrame(p.frame,f)?'is-on':''}" data-preset="${p.key}">${p.name}</button>`).join('')}
           </div>
@@ -1311,7 +1378,7 @@ function renderHangEditor(){
 
       <div class="hang-editor__controls">
         <div class="panel">
-          <h2>画框（${FRAMES.length} 种）</h2>
+          <h2><span class="dot"></span>画框 <span style="font-weight:500;color:var(--ink-3)">${FRAMES.length} 种</span></h2>
           <div class="swatches">
             ${FRAMES.map(fr=>`
               <button class="swatch swatch--${fr.key} ${f.type===fr.key?'is-on':''}" data-frame="${fr.key}" title="${fr.name}">
@@ -1329,7 +1396,7 @@ function renderHangEditor(){
         </div>
 
         <div class="panel">
-          <h2>卡纸颜色（${MAT_COLORS.length} 种）</h2>
+          <h2><span class="dot"></span>卡纸颜色 <span style="font-weight:500;color:var(--ink-3)">${MAT_COLORS.length} 种</span></h2>
           <div class="swatches">
             ${MAT_COLORS.map(m=>{
               const bg=m.c==='transparent'?'repeating-linear-gradient(45deg,#fff 0 5px,#eee 5px 10px)':m.c;
@@ -1341,13 +1408,13 @@ function renderHangEditor(){
         </div>
 
         <div class="panel">
-          <h2>玻璃与投影</h2>
+          <h2><span class="dot"></span>玻璃与投影</h2>
           <label class="switch"><span>玻璃反光</span><input type="checkbox" id="f-glass" ${f.glass?'checked':''}></label>
           <label class="switch"><span>柔和投影</span><input type="checkbox" id="f-shadow" ${f.shadow?'checked':''}></label>
         </div>
 
         <div class="panel">
-          <h2>展签信息</h2>
+          <h2><span class="dot"></span>展签信息</h2>
           ${exifHint}
           <label class="field"><span>标题</span><input type="text" id="f-title" value="${esc(editing.title)}" placeholder="例如：午后的窗"></label>
           <label class="field"><span>拍摄日期</span><input type="text" id="f-date" value="${esc(editing.date)}" placeholder="2024-05-12"></label>
@@ -1356,6 +1423,7 @@ function renderHangEditor(){
         </div>
 
         <button class="btn btn--primary btn--block" data-action="save-hang">保存并挂到墙上</button>
+        <p class="hint" style="text-align:center;margin-top:0">保存后会切到展厅单幅模式，展示这幅作品。</p>
       </div>
     </div>
   `;
@@ -1448,7 +1516,7 @@ function updateNetStatus(){
     el.style.color='var(--ink-3)';
   }else{
     el.textContent='当前离线 · 本地画廊仍可正常使用';
-    el.style.color='#b3261e';
+    el.style.color='var(--danger)';
   }
 }
 function updateInstallHint(){
@@ -1651,7 +1719,7 @@ function drawWallCanvas(entries){
   const n=entries.length;
   const cols=n<=1?1:n<=3?2:n<=6?3:n<=12?4:n<=20?5:6;
   const rows=Math.ceil(n/cols);
-  const cellW=400,cellH=430;
+  const cellW=n>24?330:400,cellH=n>24?360:430;
   const marginX=Math.max(90,(1400-cols*cellW)/2);
   const W=Math.max(1400,marginX*2+cols*cellW);
   const top=120,bottom=190;
@@ -2042,7 +2110,7 @@ function registerSW(){
 
 /* ---------- 启动 ---------- */
 async function boot(){
-  setupManifest();      // 关键：先写动态 PNG manifest
+  setupManifest();
   loadSettings();
   registerSW();
   try{ await DB.open(); }
